@@ -1,12 +1,12 @@
 ---
-import How from '../../components/How.astro';import Site from '../../layouts/Site.astro';import Home from '../../components/Home.astro';import PropertyStory from '../../components/PropertyStory.astro';import Rentals from '../../components/Rentals.astro';import ContactPage from '../../components/ContactPage.astro';import ArrowLink from '../../components/ArrowLink.astro';import Photo from '../../components/Photo.astro';import Enquiry from '../../components/Enquiry.astro';import Living from '../../components/Living.astro';import Area from '../../components/Area.astro';import Collection from '../../components/Collection.astro';import LegalPage from '../../components/LegalPage.astro';import {legal} from '../../data/legal';
-import {route,resolvePage,propertyReference,areaReference,areaSlugs,languages,type AreaId,type Language,type Page} from '../../lib/routes';import {areaById} from '../../data/ibiza';import {listings,hrefOf} from '../../lib/listings';import {ui} from '../../data/ui';import {homepage} from '../../data/homepage';import {brand} from '../../data/brand';
-// Every page is generated at build time: each language's pages, each listing and each area.
+import How from '../../components/How.astro';import Site from '../../layouts/Site.astro';import Home from '../../components/Home.astro';import PropertyStory from '../../components/PropertyStory.astro';import Rentals from '../../components/Rentals.astro';import ContactPage from '../../components/ContactPage.astro';import ArrowLink from '../../components/ArrowLink.astro';import Photo from '../../components/Photo.astro';import Enquiry from '../../components/Enquiry.astro';import Collection from '../../components/Collection.astro';import LegalPage from '../../components/LegalPage.astro';import {legal} from '../../data/legal';
+import {route,resolvePage,propertyReference,areaReference,languages,type Language,type Page} from '../../lib/routes';import {areaById} from '../../data/ibiza';import {listings,hrefOf} from '../../lib/listings';import {ui} from '../../data/ui';import {homepage} from '../../data/homepage';import {brand} from '../../data/brand';
+// Every page is generated at build time: each language's pages and each listing. (Ibiza and its six area pages were removed on 29 Nov; vercel.json sends their old addresses to Homes for sale.)
 // Unknown addresses fall through to src/pages/404.astro.
 export async function getStaticPaths(){
- const pages:Exclude<Page,'property'|'area'>[]=['home','properties','how','rentals','about','living','contact','legal','privacy','cookies'];
+ const pages:Exclude<Page,'property'|'area'>[]=['home','properties','how','rentals','about','contact','legal','privacy','cookies'];
  const all=await listings.all();
- return languages.flatMap(lang=>[...pages.map(page=>route(lang,page)),...all.map(listing=>hrefOf(listing,lang)),...(Object.keys(areaSlugs) as AreaId[]).map(id=>route(lang,'area',id))]
+ return languages.flatMap(lang=>[...pages.map(page=>route(lang,page)),...all.map(listing=>hrefOf(listing,lang))]
   .map(path=>({params:{lang,slug:path.slice(lang.length+2).replace(/\/$/,'')||undefined}})));
 }
 const lang=Astro.params.lang as Language;const slug=Astro.params.slug||'';const page=resolvePage(lang,slug)!;const t=ui[lang];
@@ -27,8 +27,6 @@ const heroImage=listing?.heroImage??(areaId?areaById(areaId).image:page==='livin
 {page==='property'&&listing&&lang==='fr'&&listing.frenchPending&&<p class="language-note wrap" lang="fr">{t.frenchPending}</p>}
 {page==='property'&&listing&&<PropertyStory lang={lang} listing={listing} next={nextListing}/>}
 {page==='properties'&&<Collection lang={lang} properties={properties}/>}
-{page==='living'&&<Living lang={lang}/>}
-{page==='area'&&areaId&&<Area lang={lang} id={areaId}/>}
 {page==='about'&&<section class="about-page wrap" aria-labelledby="about-title">
  <div class="about-story">
   <Photo image={homepage.portrait} class="about-portrait" alt={({en:'Portrait of Soumaya',es:'Retrato de Soumaya',fr:'Portrait de Soumaya'})[lang]} eager sizes="(max-width:760px) 92vw, 400px"/>

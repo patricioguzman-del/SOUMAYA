@@ -1,5 +1,5 @@
 ---
-import Photo from './Photo.astro';import Enquiry from './Enquiry.astro';import PropertyOpening from './PropertyOpening.astro';import ChapterBlock from './ChapterBlock.astro';import ArrowLink from './ArrowLink.astro';import PropertyFacts from './PropertyFacts.astro';import {priceOf,number} from '../lib/format';import IslandMap from './IslandMap.astro';import {areas} from '../data/ibiza';import {route} from '../lib/routes';import {whatsappLink} from '../lib/enquiry';import {tr} from '../lib/i18n';
+import Photo from './Photo.astro';import Enquiry from './Enquiry.astro';import PropertyOpening from './PropertyOpening.astro';import ChapterBlock from './ChapterBlock.astro';import ArrowLink from './ArrowLink.astro';import PropertyFacts from './PropertyFacts.astro';import {priceOf,number} from '../lib/format';import IslandMap from './IslandMap.astro';import {areas} from '../data/ibiza';import {whatsappLink} from '../lib/enquiry';import {tr} from '../lib/i18n';
 import {ui} from '../data/ui';import type {Language} from '../lib/routes';import {chaptersOf,areaOf,facadeOf,hrefOf,type Listing} from '../lib/listings';
 interface Props{lang:Language;listing:Listing;next?:Listing;}
 const {lang,listing:p,next}=Astro.props;const t=ui[lang];const c=p[lang];
@@ -27,7 +27,6 @@ const details:[string,string][]=[
  [t.energyLabel,p.energyRating||t.energyPending],[tr(lang,{en:'Reference',es:'Referencia',fr:'Référence'}),p.ref]];
 // Features already shown in the table (architect, pool size) are not repeated in the list.
 const features=c.features.filter(feature=>!(p.architect&&feature.includes(p.architect))&&!(pool&&feature.includes(`${pool} m²`)&&/pool|piscina/i.test(feature)));
-const areaLink=area?tr(lang,{en:'Living in '+area.en.title.replace(/^The /,'the '),es:'Vivir en '+area.es.title.replace(/^El /,'el '),fr:'Vivre à '+area.fr.title.replace(/^(Le|L’) ?/,'')}):'';
 const heroKey=p.heroImage.slice(p.imagePrefix.length);
 const hero=photo(heroKey);const price=priceOf(p.price,lang);
 const photoCount=new Set([heroKey,...order]).size;
@@ -39,7 +38,7 @@ const nextHref=next?hrefOf(next,lang):'';
 <div class="chapter-bar" data-chapter-bar><nav class="chapter-nav wrap" aria-label={`${tr(lang,{en:'Explore',es:'Explorar',fr:'Explorer'})} ${c.name}`}><p class="bar-identity" aria-hidden="true"><span>{c.name}</span><span>{price}</span></p>{nav.map(([id,label])=><a class="chapter-link" href={`#${id}`}>{label}</a>)}<button type="button" class="chapter-photos" data-open-gallery>{tr(lang,{en:'Photographs',es:'Fotografías',fr:'Photographies'})} ({photoCount})</button><ArrowLink href="#contact">{t.enquireShort}</ArrowLink></nav></div>
 {chapters.map((chapter,i)=><section id={chapter.id} class:list={['chapter',{'chapter--band':chapter.band}]} aria-labelledby={`chapter-${i}-${chapter.blocks.findIndex(block=>block.heading)}`}><div class="chapter-blocks wrap">{chapter.blocks.map((block,j)=><ChapterBlock block={block} headingId={`chapter-${i}-${j}`} say={say} photo={photo}/>)}</div></section>)}
 <section id="details" class="property-features wrap" aria-labelledby="features-heading"><div><h2 id="features-heading">{t.featureHeading}</h2><p class="features-note">{t.plans}</p><ArrowLink class="text-link" href="#contact" data-request-plans>{t.requestPlans}</ArrowLink><ul class="feature-list">{features.map(feature=><li>{feature}</li>)}</ul></div><div class="details-columns"><dl class="details-table">{details.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{c.areaNote&&<p class="details-note">* {c.areaNote}</p>}</div></section>
-<section class="property-setting wrap" aria-labelledby="setting-heading"><div><p class="chapter-label">{t.setting}</p><h2 id="setting-heading">{c.settingHeading}</h2><p>{c.setting}</p><div class="setting-links"><ArrowLink class="text-link" href="#contact">{t.locationLink}</ArrowLink>{area&&<ArrowLink class="text-link" href={route(lang,'area',area.id)}>{areaLink}</ArrowLink>}</div>{area&&<IslandMap lang={lang} current={area.id}/>}</div><Photo {...photo(p.settingPhoto)}/></section>
+<section class="property-setting wrap" aria-labelledby="setting-heading"><div><p class="chapter-label">{t.setting}</p><h2 id="setting-heading">{c.settingHeading}</h2><p>{c.setting}</p><div class="setting-links"><ArrowLink class="text-link" href="#contact">{t.locationLink}</ArrowLink></div>{area&&<IslandMap lang={lang} current={area.id}/>}</div><Photo {...photo(p.settingPhoto)}/></section>
 <Enquiry lang={lang} property={enquiryName}/>
 {next&&<section class="next-property wrap" aria-labelledby="next-heading">
  <a class="next-photo-link" href={nextHref} tabindex="-1" aria-hidden="true"><Photo image={facadeOf(next,lang).image} alt="" class="next-photo" sizes="(max-width:760px) 100vw, 50vw"/></a>

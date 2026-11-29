@@ -37,6 +37,36 @@
       "source": "/fr/vendre/",
       "destination": "/fr/ma-methode/#selling",
       "permanent": true
+    },
+    {
+      "source": "/en/ibiza-perspective/",
+      "destination": "/en/properties/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ibiza-perspective/:area/",
+      "destination": "/en/properties/",
+      "permanent": true
+    },
+    {
+      "source": "/es/perspectiva-ibiza/",
+      "destination": "/es/propiedades/",
+      "permanent": true
+    },
+    {
+      "source": "/es/perspectiva-ibiza/:area/",
+      "destination": "/es/propiedades/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/regard-sur-ibiza/",
+      "destination": "/fr/proprietes/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/regard-sur-ibiza/:area/",
+      "destination": "/fr/proprietes/",
+      "permanent": true
     }
   ]
 }

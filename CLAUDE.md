@@ -17,7 +17,7 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 
 - All interface and page text, EN/ES/FR: `src/data/ui.ts` (JSON inside; keep the 1-space JSON formatting).
 - Names, email, phone, domain: `src/data/brand.ts` (`agency` = Solera, `name` = Soumaya, `wordmark`, `email` = soumaya@solera-ibiza.com).
-- Island guide (six areas): `src/data/ibiza.ts`. Legal and privacy: `src/data/legal.ts`. Homepage images: `src/data/homepage.ts`.
+- Areas of the island (used by the filter and the map on home pages): `src/data/ibiza.ts`. Legal and privacy: `src/data/legal.ts`. Homepage images: `src/data/homepage.ts`.
 - Styles: `src/styles/site.css` (later rules at the end override earlier ones). Pages: `src/pages/[lang]/[...slug].astro`, routes in `src/lib/routes.ts`, redirects in `vercel.json`.
 - Listings are synced at build time from the AUBA repo (`scripts/sync-auba.mjs`; Vercel uses `AUBA_GITHUB_TOKEN`: one key for Production, a second read-only key "Solera previews" for Preview, added 28 Nov 2026, expires after one year: renew it on GitHub then, or branch previews stop building). Don't edit `src/data/auba/`.
 
@@ -43,9 +43,9 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 
 ## Site structure
 
-- Menu: Homes for sale · Holiday rentals · How I work · Ibiza · About, plus "Speak with Soumaya".
+- Menu: Homes for sale · Holiday rentals · How I work · About, plus "Speak with Soumaya". The Ibiza page and its six area pages were removed on 29 Nov; their old addresses redirect to Homes for sale (`vercel.json`). The area data in `src/data/ibiza.ts` is still used by the Homes for sale filter and the map on each home's page.
 - How I work has two parts, `#buying` and `#selling`; old /buy/ and /sell/ redirect there.
-- Homepage: hero (a selected home, not her photo) → three doors → Meet Soumaya → selected homes → island band → "Let's start with a coffee."
+- Homepage: hero (a selected home, not her photo) → Meet Soumaya (large portrait, same size as on About) → three doors → selected homes → island band (text only, no link) → "Let's start with a coffee."
 - Fonts: Cormorant Garamond (headings) and Manrope (text). A switch to EB Garamond is under consideration; don't change fonts without asking.
 
 ## Still pending
