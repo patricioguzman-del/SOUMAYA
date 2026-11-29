@@ -16,7 +16,9 @@ export const company={
  kycProvider:'[Identity verification provider]',
  email:brand.email,
  phone:brand.phone,
- updated:{en:'23 November 2026',es:'23 de noviembre de 2026',fr:'23 novembre 2026'}
+ updated:{en:'23 November 2026',es:'23 de noviembre de 2026',fr:'23 novembre 2026'},
+ // Privacy changed on 29 Nov (Speed Insights added); the legal notice and cookies pages keep the date above.
+ privacyUpdated:{en:'29 November 2026',es:'29 de noviembre de 2026',fr:'29 novembre 2026'}
 };
 export const placeholdersRemain=()=>Object.values(company).some(value=>typeof value==='string'&&/^\[.*\]$/.test(value));
 
