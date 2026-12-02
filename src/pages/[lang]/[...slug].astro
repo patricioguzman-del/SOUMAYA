@@ -1,5 +1,6 @@
 ---
 import How from '../../components/How.astro';import Site from '../../layouts/Site.astro';import Home from '../../components/Home.astro';import PropertyStory from '../../components/PropertyStory.astro';import Rentals from '../../components/Rentals.astro';import ContactPage from '../../components/ContactPage.astro';import ArrowLink from '../../components/ArrowLink.astro';import Photo from '../../components/Photo.astro';import Enquiry from '../../components/Enquiry.astro';import Collection from '../../components/Collection.astro';import LegalPage from '../../components/LegalPage.astro';import {legal} from '../../data/legal';
+import {seo,homeTitle as homeTitleFor,homeDescription} from '../../data/seo';
 import {route,resolvePage,propertyReference,areaReference,languages,type Language,type Page} from '../../lib/routes';import {areaById} from '../../data/ibiza';import {listings,hrefOf} from '../../lib/listings';import {ui} from '../../data/ui';import {homepage} from '../../data/homepage';import {brand} from '../../data/brand';
 // Every page is generated at build time: each language's pages and each listing. (Ibiza and its six area pages were removed on 29 Nov; vercel.json sends their old addresses to Homes for sale.)
 // Unknown addresses fall through to src/pages/404.astro.
@@ -10,13 +11,13 @@ export async function getStaticPaths(){
   .map(path=>({params:{lang,slug:path.slice(lang.length+2).replace(/\/$/,'')||undefined}})));
 }
 const lang=Astro.params.lang as Language;const slug=Astro.params.slug||'';const page=resolvePage(lang,slug)!;const t=ui[lang];
-const properties=await listings.all();const reference=propertyReference(lang,slug);const areaId=areaReference(lang,slug);const area=areaId?areaById(areaId)[lang]:undefined;const listing=reference?await listings.find(reference):undefined;
+const properties=await listings.all();const reference=propertyReference(lang,slug);const areaId=areaReference(lang,slug);const listing=reference?await listings.find(reference):undefined;
 // The next available home, in collection order, closes each property page.
 const forSale=properties.filter(property=>property.status==='for-sale');const nextListing=listing&&forSale.length>1?forSale[(forSale.findIndex(property=>property.reference===listing.reference)+1)%forSale.length]:undefined;
-const homeTitle={en:'Personal property advisor in Ibiza',es:'Asesora inmobiliaria personal en Ibiza',fr:'Conseillère immobilière personnelle à Ibiza'}[lang];
-const forSaleIn={en:'Home for sale in Ibiza',es:'Casa en venta en Ibiza',fr:'Maison à vendre à Ibiza'}[lang];
-const title=page==='home'?homeTitle:page==='property'&&listing?`${listing[lang].name} · ${forSaleIn}`:page==='area'&&area?`${area.title} · ${t.living}`:page==='how'?t.howTitle:page==='rentals'?t.rentTitle:page==='contact'?t.contact:page==='legal'||page==='privacy'||page==='cookies'?legal[lang][page].title:page==='about'?t.aboutTitle:t[page as 'properties'|'living'|'contact'];
-const description=page==='property'&&listing?listing[lang].summary:page==='area'&&area?area.text:page==='about'?t.aboutMeta:page==='how'?t.howMeta:page==='rentals'?t.rentMeta:page==='legal'||page==='privacy'||page==='cookies'?legal[lang][page].meta:page==='living'?t.livingMeta:page==='properties'?t.collectionIntro:page==='contact'?t.contactMeta:t.intro;
+// Titles and descriptions for Google: src/data/seo.ts (2 Dec 2026). Legal pages keep their own.
+const seoPage=(['home','properties','how','rentals','about','contact'] as const).find(item=>item===page);
+const title=page==='property'&&listing?homeTitleFor(listing,lang):seoPage?seo[lang][seoPage].title:page==='legal'||page==='privacy'||page==='cookies'?legal[lang][page].title:t[page as 'properties'];
+const description=page==='property'&&listing?homeDescription(listing,lang):seoPage?seo[lang][seoPage].description:page==='legal'||page==='privacy'||page==='cookies'?legal[lang][page].meta:t.intro;
 const heroImage=listing?.heroImage??(areaId?areaById(areaId).image:page==='living'?'ibiza-cover':page==='home'?homepage.perspective:page==='about'?homepage.portrait:undefined);
 ---
 <Site reference={listing?.reference??areaId} heroImage={heroImage} galleryTitle={listing?`${listing[lang].name} · Ibiza`:undefined} lang={lang} page={page} title={title} description={description} bodyClass={page==='property'?'property-story':page==='home'?'home-editorial':''}>
