@@ -53,7 +53,8 @@ if(source){
  }).sort((a,b)=>a.reference.localeCompare(b.reference));
  for(const listing of listings){
   const text=JSON.stringify(listing);
-  if(/auba/i.test(text))throw new Error(`sync-auba: ${listing.reference} mentions AUBA. Remove it in AUBA before syncing.`);
+  // AUBA as a word of its own (AUBA, AUBA Ibiza, aubaibiza.com), not inside place names such as Can Aubarca (Villa Yv, 2 Dec 2026).
+  if(/\bauba(?![a-z])|aubaibiza/i.test(text))throw new Error(`sync-auba: ${listing.reference} mentions AUBA. Remove it in AUBA before syncing.`);
  }
  // Each home's façade photograph, from AUBA's homepage.ts (a plain object literal).
  const homepageSrc=readFileSync(join(data,'homepage.ts'),'utf8').replace(/\/\/.*$/gm,'');

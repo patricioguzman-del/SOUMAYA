@@ -52,7 +52,7 @@ test('synced listings: public only, no AUBA mentions, photographs present',{skip
  assert.ok(listings.length>0);
  for(const listing of listings){
   assert.notEqual(listing.status,'off-market');
-  assert.doesNotMatch(JSON.stringify(listing),/auba/i);
+  assert.doesNotMatch(JSON.stringify(listing),/\bauba(?![a-z])|aubaibiza/i,listing.reference);
   assert.equal(listing.advisor,undefined);
   for(const key of [listing.heroImage,listing.cardImage]){assert.ok(images[key],key);assert.ok(existsSync(new URL(`../public/images/${key}-1600.webp`,import.meta.url))||images[key].width<1600,key);}
  }
