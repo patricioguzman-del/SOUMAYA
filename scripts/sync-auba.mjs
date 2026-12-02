@@ -56,15 +56,24 @@ if(source){
   // AUBA as a word of its own (AUBA, AUBA Ibiza, aubaibiza.com), not inside place names such as Can Aubarca (Villa Yv, 2 Dec 2026).
   if(/\bauba(?![a-z])|aubaibiza/i.test(text))throw new Error(`sync-auba: ${listing.reference} mentions AUBA. Remove it in AUBA before syncing.`);
  }
- // Each home's façade photograph, from AUBA's homepage.ts (a plain object literal).
- const homepageSrc=readFileSync(join(data,'homepage.ts'),'utf8').replace(/\/\/.*$/gm,'');
- const literal=homepageSrc.slice(homepageSrc.indexOf('{'),homepageSrc.lastIndexOf('}')+1);
- const homepage=Function(`return (${literal});`)();
  const references=new Set(listings.map(listing=>listing.reference));
- const facades=Object.fromEntries(Object.entries(homepage.houseList).filter(([reference,facade])=>references.has(reference)&&!facade.image.startsWith('private/')));
- // Which area each home is in, from AUBA's ibiza.ts.
  const ibiza=readFileSync(join(data,'ibiza.ts'),'utf8');
- const areaHomes=Object.fromEntries([...ibiza.matchAll(/\{id:'(\w+)'[^\n]*?homes:\[([^\]]*)\]/g)].map(([,id,homes])=>[id,[...homes.matchAll(/'([^']+)'/g)].map(m=>m[1]).filter(reference=>references.has(reference))]));
+ let facades,areaHomes;
+ if(listings.some(listing=>listing.facade||listing.area)){
+  // Since 2 Dec 2026 each AUBA home carries its own area, order and façade photograph.
+  facades=Object.fromEntries(listings.filter(listing=>listing.facade&&!listing.facade.image.startsWith('private/')).map(listing=>[listing.reference,listing.facade]));
+  const areaIds=[...new Set([...ibiza.matchAll(/\{id:'(\w+)',number:/g)].map(match=>match[1]))];
+  areaHomes=Object.fromEntries(areaIds.map(id=>[id,listings.filter(listing=>listing.area===id).sort((a,b)=>(a.order??0)-(b.order??0)).map(listing=>listing.reference)]));
+ }else{
+  // Before: façades in AUBA's homepage.ts (a plain object literal) and each area's homes in its ibiza.ts.
+  const homepageSrc=readFileSync(join(data,'homepage.ts'),'utf8').replace(/\/\/.*$/gm,'');
+  const literal=homepageSrc.slice(homepageSrc.indexOf('{'),homepageSrc.lastIndexOf('}')+1);
+  const homepage=Function(`return (${literal});`)();
+  facades=Object.fromEntries(Object.entries(homepage.houseList??{}).filter(([reference,facade])=>references.has(reference)&&!facade.image.startsWith('private/')));
+  areaHomes=Object.fromEntries([...ibiza.matchAll(/\{id:'(\w+)'[^\n]*?homes:\[([^\]]*)\]/g)].map(([,id,homes])=>[id,[...homes.matchAll(/'([^']+)'/g)].map(m=>m[1]).filter(reference=>references.has(reference))]));
+ }
+ // A sync that finds no façades or no areas would quietly empty the site's map and filter: stop instead.
+ if(!Object.keys(facades).length||!Object.values(areaHomes).flat().length)throw new Error('sync-auba: found no façade photographs or no areas in AUBA. Its data layout may have changed; update this script.');
  // Photographs: every string in a listing or its façade that names a known photograph.
  const used=new Set();
  const walk=value=>{if(typeof value==='string'){if(dims[value]&&!value.startsWith('private/'))used.add(value);}else if(Array.isArray(value))value.forEach(walk);else if(value&&typeof value==='object')Object.values(value).forEach(walk);};
