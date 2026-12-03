@@ -17,8 +17,6 @@ const doorIcons=[0,1,3];
 const doorHref=(i:number)=>i===0?`${route(lang,'contact')}?intent=buy`:i===1?`${route(lang,'contact')}?intent=sell`:route(lang,'rentals');
 // One line of facts under each selected home: bedrooms, built area, architect when known.
 const factsOf=(listing:Listing)=>[listing.bedrooms?`${listing.bedrooms} ${t.factBedrooms.toLowerCase()}`:'',listing.builtArea?`${number(Math.round(listing.builtArea),lang)} m²`:'',listing.architect||''].filter(Boolean).join(' · ');
-// Her method, from How I work (approved text): looking for you, visiting together, peace of mind.
-const method=[t.buySteps[1],t.buySteps[3],t.buySteps[4]];
 ---
 <section class="hero" aria-labelledby="home-title">
  {/* Soumaya prefers not to open the site with her portrait (23 Nov): the hero shows the first selected home. */}
@@ -33,7 +31,7 @@ const method=[t.buySteps[1],t.buySteps[3],t.buySteps[4]];
 
 <section class="meet-band wrap" aria-labelledby="meet-title">
  <Photo image={homepage.portrait} alt={({en:'Portrait of Soumaya',es:'Retrato de Soumaya',fr:'Portrait de Soumaya'})[lang]} class="meet-photo meet-portrait" sizes="(max-width:760px) 92vw, 45vw"/>
- <div class="meet-text"><p class="eyebrow">{t.founderRole.toUpperCase()}</p><h2 id="meet-title">{t.meetHeading}</h2><p>{t.meetCopy}</p><ul class="meet-method">{method.map(([title,text])=><li><span class="meet-method-title">{title}</span> {text}</li>)}</ul><div class="meet-links"><ArrowLink class="small-link" href={route(lang,'about')}>{t.myStory}</ArrowLink><ArrowLink class="small-link" href={route(lang,'how')}>{t.navHow}</ArrowLink></div></div>
+ <div class="meet-text"><p class="eyebrow">{t.founderRole.toUpperCase()}</p><h2 id="meet-title">{t.meetHeading}</h2><p>{t.meetCopy}</p><ArrowLink class="small-link" href={route(lang,'about')}>{t.myStory}</ArrowLink></div>
 </section>
 
 <section class="doors wrap" aria-label={`${t.navBuy} · ${t.navSell} · ${t.navRent}`}>
