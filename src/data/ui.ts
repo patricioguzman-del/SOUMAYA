@@ -250,7 +250,7 @@ export const ui = {
     "Checks, negotiation and every step to the notary, on your side."
    ]
   ],
-  "selectedNote": "A few homes I’d love to show you this week. There are others I can’t put online, so just ask.",
+  "selectedNote": "A few homes I’d love to show you. There are others I can’t put online, so just ask.",
   "rentEyebrow": "HOLIDAY RENTALS",
   "rentHomeHeading": "Your stay in Ibiza, arranged for you.",
   "rentHomeCopy": "Tell me your dates, who is coming and how you like to spend your days. I shortlist villas I have checked in person, all with a tourist licence, and I’m a phone call away while you are here.",
@@ -620,7 +620,7 @@ export const ui = {
     "Revisiones, negociación y cada paso hasta la notaría, de tu lado."
    ]
   ],
-  "selectedNote": "Algunas casas que me encantaría enseñarte esta semana. Hay otras que no puedo publicar, así que pregúntame.",
+  "selectedNote": "Algunas casas que me encantaría enseñarte. Hay otras que no puedo publicar, así que pregúntame.",
   "rentEyebrow": "ALQUILER VACACIONAL",
   "rentHomeHeading": "Tu estancia en Ibiza, organizada para ti.",
   "rentHomeCopy": "Dime tus fechas, quién viene y cómo te gusta pasar los días. Selecciono villas que he revisado en persona, todas con licencia turística, y estoy a una llamada durante tu estancia.",
@@ -990,7 +990,7 @@ export const ui = {
     "Vérifications, négociation et chaque étape jusqu’au notaire, à vos côtés."
    ]
   ],
-  "selectedNote": "Quelques maisons que j’aimerais vous montrer cette semaine. Il y en a d’autres que je ne peux pas mettre en ligne : demandez-moi.",
+  "selectedNote": "Quelques maisons que j’aimerais vous montrer. Il y en a d’autres que je ne peux pas mettre en ligne : demandez-moi.",
   "rentEyebrow": "LOCATIONS DE VACANCES",
   "rentHomeHeading": "Votre séjour à Ibiza, organisé pour vous.",
   "rentHomeCopy": "Donnez-moi vos dates, dites-moi qui vient et comment vous aimez passer vos journées. Je sélectionne des villas que j’ai vérifiées en personne, toutes avec licence touristique, et je reste joignable pendant votre séjour.",
