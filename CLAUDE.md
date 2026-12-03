@@ -21,6 +21,10 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 - Styles: `src/styles/site.css` (later rules at the end override earlier ones). Pages: `src/pages/[lang]/[...slug].astro`, routes in `src/lib/routes.ts`, redirects in `vercel.json`.
 - Listings are synced at build time from the AUBA repo (`scripts/sync-auba.mjs`; Vercel uses `AUBA_GITHUB_TOKEN`: one key for Production, a second read-only key "Solera previews" for Preview, added 28 Nov 2026, expires after one year: renew it on GitHub then, or branch previews stop building). Since 29 Nov, every change to AUBA's website on its `main` branch rebuilds Solera automatically (AUBA's `.github/workflows/rebuild-solera.yml` calls the Vercel deploy hook "AUBA changed", stored in AUBA as the secret `SOLERA_DEPLOY_HOOK`). Don't edit `src/data/auba/`.
 
+## Contact form
+
+- Since 3 Dec 2026 the form sends each letter through Resend (region Ireland) from website@solera-ibiza.com to soumaya@solera-ibiza.com, with Reply-To set to the visitor. The key is `RESEND_API_KEY` in Vercel (Production only); without it the form falls back to opening the visitor's email app. The domain's sending records in Vercel DNS were added by Resend; Resend's "receiving" stays off so Soumaya's own inbox is untouched. The privacy page names Resend: keep it in step if the provider changes.
+
 ## Rules that must not be broken
 
 - **Her bio** (`aboutBio` in every language) is her own words: never rewrite it.
@@ -50,6 +54,5 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 
 ## Still pending
 
-- Direct email delivery with Resend (built, switched off; the form opens the visitor's email app for now).
 - Legal company details; French texts for the listings; one line per selected home on why she chose it.
 - Logo: options "IBIZA small underneath" and "Ibiza in italic" were shown on 27 Nov; not decided.
