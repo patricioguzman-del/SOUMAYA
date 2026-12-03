@@ -3,6 +3,7 @@ import {brand} from '../data/brand.ts';
 // Direct delivery of the letter (Phase 1, October 2026): the website sends it to Soumaya's inbox through Resend,
 // with Reply-To set to the visitor, so a reply goes straight back to them. Without a RESEND_API_KEY the
 // endpoint answers "not configured" and the page falls back to opening the visitor's own email app.
+// Sender: website@solera-ibiza.com (the domain is verified in Resend, region Ireland, 3 Dec 2026); ENQUIRY_FROM overrides it.
 export interface SendEnv {RESEND_API_KEY?:string;ENQUIRY_TO?:string;ENQUIRY_FROM?:string;}
 export type SendResult = {status:200;body:{ok:true}}|{status:400|503|502;body:{ok:false;error:'invalid'|'not-configured'|'delivery'}};
 const limits={name:120,phone:60,email:254,message:2500,property:120} as const;
@@ -22,7 +23,7 @@ export async function sendEnquiry(input:unknown,env:SendEnv,send:typeof fetch=fe
  const email=data.email.trim();
  try{
   const response=await send('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${env.RESEND_API_KEY}`,'Content-Type':'application/json'},
-   body:JSON.stringify({from:env.ENQUIRY_FROM||`${brand.agency} website <onboarding@resend.dev>`,to:[env.ENQUIRY_TO||brand.email],...(email?{reply_to:email}:{}),subject,text:`${enquiryText(data,lang)}
+   body:JSON.stringify({from:env.ENQUIRY_FROM||`${brand.agency} website <website@${new URL(brand.domain).hostname}>`,to:[env.ENQUIRY_TO||brand.email],...(email?{reply_to:email}:{}),subject,text:`${enquiryText(data,lang)}
 
 —
 ${L.sent}`})});
