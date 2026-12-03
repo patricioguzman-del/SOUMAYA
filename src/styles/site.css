@@ -1554,3 +1554,14 @@ b,strong,th,dt,legend,summary,optgroup{font-weight:400}
 @media(min-width:861px){.about-portrait{position:sticky}}
 @media(max-width:860px){.about-portrait{max-width:400px}}
 @media(max-width:760px){.about-portrait{max-width:none;aspect-ratio:4/4.6}}
+
+/* Homepage, after the 3 Dec audit: her method under Meet Soumaya (three steps from How I work), one line of facts
+   under each selected home, a link to start a private search, and all three selected homes on tablets. */
+.home-editorial .meet-method{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-sm);max-width:48ch;border-top:1px solid var(--rule);padding-top:var(--space-md)}
+.home-editorial .meet-method li{font-size:var(--text-sm);line-height:1.6;color:var(--muted)}
+.home-editorial .meet-method-title{color:var(--ink)}
+.home-editorial .meet-method-title::after{content:'.'}
+.home-editorial .meet-links{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-xl)}
+.home-editorial .section-head .note-link{margin-top:var(--space-sm)}
+.home-editorial .curated-facts{margin-top:2px;font-size:var(--text-sm);color:var(--muted);font-variant-numeric:lining-nums}
+@media(max-width:860px) and (min-width:561px){.home-editorial .curated-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}.home-editorial .curated-card:last-child{display:block}}

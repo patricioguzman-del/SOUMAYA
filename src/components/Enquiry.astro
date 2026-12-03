@@ -54,6 +54,8 @@ for(const form of document.querySelectorAll<HTMLFormElement>('[data-enquiry]')){
  form.addEventListener('input',clear);
  const prompt=form.querySelector<HTMLElement>('.message-prompt[data-prompts]');
  if(prompt){const prompts=JSON.parse(prompt.dataset.prompts!) as Record<string,string>;input('intent')?.addEventListener('change',event=>{prompt.textContent=prompts[(event.target as HTMLSelectElement).value]??prompt.textContent;});}
+ // A link can choose the subject in advance (?intent=sell from "What is my home worth?", 3 Dec 2026).
+ {const wanted=new URLSearchParams(location.search).get('intent');const select=input('intent');if(select&&wanted&&['buy','sell','rent'].includes(wanted)){select.value=wanted;select.dispatchEvent(new Event('change'));}}
  // "Request floor plans" (in the details) and "Discreet, when you prefer" (on Sell) write into the message, where the visitor can see it.
  const plansLine=form.dataset.plans;
  for(const link of document.querySelectorAll('[data-request-plans]'))link.addEventListener('click',()=>{editing(false);const message=input('message');if(plansLine&&!message.value.includes(plansLine))message.value=message.value?`${message.value}\n${plansLine}`:plansLine;});
