@@ -54,5 +54,6 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 
 ## Still pending
 
-- Legal company details; French texts for the listings; one line per selected home on why she chose it.
+- Legal company details; French texts for the listings. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
+- Google Business Profile for Soumaya (being prepared 7 Dec).
 - Logo: options "IBIZA small underneath" and "Ibiza in italic" were shown on 27 Nov; not decided.
