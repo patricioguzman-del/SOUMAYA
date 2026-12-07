@@ -32,7 +32,7 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 - **Never mention AUBA** on the site, even though the listings come from it.
 - **Her portrait** appears only in "Meet Soumaya" and on About, never in the homepage hero.
 - **Clients are international:** never single out nationalities. No presentations in Arabic (she speaks it; the site isn't in it).
-- **Nothing in bold.** All text is regular weight; only the SOLERA | IBIZA wordmark keeps its weight.
+- **Nothing in bold.** All text is regular weight; only the logo keeps its own weight.
 - Don't invent claims about what she does. Confirmed: she checks every rental villa in person, drives clients to viewings, helps renters if something breaks, keeps sellers informed, introduces builders/gardeners/plumbers after a sale, studied law, and many buyers first came for a holiday.
 - She has no rental inventory: holiday villas are sourced for each client.
 
@@ -50,10 +50,11 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 - Menu: Homes for sale · Holiday rentals · How I work · About, plus "Speak with Soumaya". The Ibiza page and its six area pages were removed on 29 Nov; their old addresses redirect to Homes for sale (`vercel.json`). The area data in `src/data/ibiza.ts` is still used by the Homes for sale filter and the map on each home's page.
 - How I work has two parts, `#buying` and `#selling`; old /buy/ and /sell/ redirect there.
 - Homepage: hero (a selected home, not her photo) → Meet Soumaya (large portrait, same size as on About) → three doors → selected homes → island band (text only, no link) → "Let's start with a coffee."
+- Logo (chosen 7 Dec 2026): SOLERA with a flowing R, a fine olive line, IBIZA in Manrope Light; SVG files in `public/logo/` (main, phone version with a larger IBIZA, stacked, and a 720 px square for Google and social profiles). Header and footer show it as an image; the link keeps its text label.
 - Fonts: Cormorant Garamond (headings) and Manrope (text). A switch to EB Garamond is under consideration; don't change fonts without asking.
 
 ## Still pending
 
 - Legal company details; French texts for the listings. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
 - Google Business Profile for Soumaya (being prepared 7 Dec).
-- Logo: options "IBIZA small underneath" and "Ibiza in italic" were shown on 27 Nov; not decided.
+

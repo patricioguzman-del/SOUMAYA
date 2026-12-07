@@ -1559,3 +1559,14 @@ b,strong,th,dt,legend,summary,optgroup{font-weight:400}
 .home-editorial .section-head .note-link{margin-top:var(--space-sm)}
 .home-editorial .curated-facts{margin-top:2px;font-size:var(--text-sm);color:var(--muted);font-variant-numeric:lining-nums}
 @media(max-width:860px) and (min-width:561px){.home-editorial .curated-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}.home-editorial .curated-card:last-child{display:block}}
+
+/* Logo (7 Dec 2026): SOLERA with its flowing R, a fine olive line and IBIZA, drawn as SVG (public/logo/).
+   Phones get a version with a larger IBIZA. The link keeps its text label for screen readers. */
+.wordmark{line-height:0}
+.wordmark picture{display:block;height:100%}
+.wordmark-logo{display:block;height:100%;width:auto}
+.header .wordmark{height:40px;font-size:0;letter-spacing:0}
+.footer .wordmark{height:46px;font-size:0;letter-spacing:0}
+@media(max-width:760px){.header .wordmark{height:30px}.footer .wordmark{height:36px}}
+@media(max-width:360px){.header .wordmark{height:26px}}
+@media(hover:hover) and (pointer:fine){.wordmark:hover{opacity:.75;text-decoration:none}}
