@@ -1596,3 +1596,6 @@ b,strong,th,dt,legend,summary,optgroup{font-weight:400}
 /* With the larger text, the chapter links on a home's page need a little more room on small laptops (French, around
    1024px): up to 1100px the bar shows the home's name without its price, as it already does on tablets. */
 @media(min-width:1001px) and (max-width:1100px){.bar-identity span:last-child{display:none}}
+/* Selected homes on phones (8 Dec): one link under the title, "See all homes for sale". Speak with Soumaya is a tap away
+   in the menu and closes the page, so the two links no longer stack one above the other. */
+@media(max-width:760px){.home-editorial .section-head .note-link{display:none}}

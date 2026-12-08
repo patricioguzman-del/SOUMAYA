@@ -10,7 +10,12 @@ const {lang,properties}=Astro.props;const t=ui[lang];
 const available=properties.filter(property=>property.status==='for-sale');
 const chosen=homepage.featured.map(reference=>available.find(property=>property.reference===reference)).filter((listing):listing is Listing=>Boolean(listing));
 const featured=[...chosen,...available.filter(listing=>!chosen.includes(listing))].slice(0,3);
-const heroHome=featured[0]?facadeOf(featured[0],lang):{image:homepage.perspective,alt:''};
+// The hero never repeats the first selected home's card photo (8 Dec): Soumaya's chosen hero photograph while its home is for
+// sale, otherwise the first selected home's cover photograph (or its card photo when the two are the same).
+const heroListing=available.find(listing=>listing.reference===homepage.hero.home);
+const heroHome=heroListing?{image:homepage.hero.image,alt:homepage.hero.alt[lang]}
+ :featured[0]?(featured[0].heroImage&&featured[0].heroImage!==facadeOf(featured[0],lang).image?{image:featured[0].heroImage,alt:featured[0][lang].heroAlt??''}:facadeOf(featured[0],lang))
+ :{image:homepage.perspective,alt:''};
 const place=(listing:Listing)=>listing[lang].location.split('·')[0].trim();
 const doorIcons=[0,1,3];
 // Doors (3 Dec, audit): buying and selling open the letter with that choice already made; holiday rentals keep their page.
