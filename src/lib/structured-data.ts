@@ -9,12 +9,13 @@ const url=(path:string)=>new URL(path,site).href;
 const agentId=`${site}/#agent`;
 
 export function agent(lang:Language){
- return {'@type':'RealEstateAgent','@id':agentId,name:brand.agency,
+ return {'@type':'RealEstateAgent','@id':agentId,name:brand.agency,alternateName:`${brand.agency} Ibiza`,
+  logo:url('/logo/solera-ibiza-square-720.png'),
   employee:{'@type':'Person',name:brand.fullName,jobTitle:brand.role[lang]},url:url(route(lang,'home')),
   image:url('/media/soumaya-portrait-960.webp'),
   email:brand.email,telephone:brand.phone,
   areaServed:{'@type':'Place',name:'Ibiza, Balearic Islands, Spain'},
-  knowsLanguage:['es','en','fr']};
+  knowsLanguage:['fr','en','es','ar']}; // Arabic added 8 Dec: she speaks it, though the site isn't in it
 }
 
 // "Near Santa Gertrudis · Ibiza" → "Santa Gertrudis".
