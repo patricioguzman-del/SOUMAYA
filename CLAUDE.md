@@ -38,7 +38,7 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 
 ## Voice
 
-Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agency language: "exclusive", "finest", "luxury", "secure the deal", "my network". Say **home / casa / maison**, not property / propiedad / bien (except in legal text). One person: "my selection", never "our".
+Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agency language: "exclusive", "finest", "luxury", "secure the deal", "my network". Say **home / casa / maison**, not property / propiedad / bien (except in legal text, and the chapter label "The property" / "La propiedad" / "La propriété" on each home's page, kept by Patricio's choice on 8 Dec). One person: "my selection", never "our".
 
 - **English:** "Let's find your home in Ibiza, together." Eyebrow "Bespoke property advice".
 - **Spanish:** "tú", neutral Spanish that reads well in Latin America (no "vosotros/sois", "niñera" not "canguro"). ¿ and ¡ always, « » for quotes, "Hola, Soumaya:".

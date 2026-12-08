@@ -402,16 +402,14 @@ input::placeholder{color:var(--muted);opacity:1}
 /* The page closes with the deep band for homes not on the site, so its own bottom space is shorter. */
 .collection-page{padding-bottom:var(--space-4xl)}
 .collection-page .page-intro>p:last-child{margin-top:var(--space-md)}
-/* The homes (chosen 16 October 2026, option A): one per row, as the next home closes a property page. The façade
-   whole on columns 1–6, the name, price and facts on 8–11. Grows to any number of homes without a half-empty row. */
+/* The homes (8 Dec 2026): two per row from tablets up, the photograph above the name, price and facts, so a visitor
+   sees twice as many homes before scrolling (one per row, chosen 16 October, made 38 homes a very long page).
+   Every façade keeps the same frame, so the rows stay even. Phones keep one per row. */
 .collection-page .compact-property .property-photo{aspect-ratio:var(--r)}
 .collection-page .compact-property h3{font-size:var(--text-item);line-height:1.15}
 @media(min-width:761px){
- .collection-grid[data-layout=gallery]{grid-template-columns:1fr;row-gap:var(--space-3xl)}
- [data-layout=gallery] .compact-property{display:grid;grid-template-columns:var(--grid);column-gap:var(--grid-gap);align-items:center}
- [data-layout=gallery] .compact-property .property-image{grid-column:1/7}
- [data-layout=gallery] .compact-property .property-caption{grid-column:8/12;padding-top:0}
- [data-layout=gallery] .compact-property h3{font-size:var(--text-section);line-height:1.12}
+ .collection-grid[data-layout=gallery]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--space-3xl)}
+ .collection-page [data-layout=gallery] .compact-property .property-photo{aspect-ratio:3/2}
 }
 /* Search. Hidden without JavaScript, when every home is listed anyway. The controls borrow the letter's
    underlined blanks, so searching reads like the rest of the site rather than a portal's toolbar. */
@@ -1584,3 +1582,17 @@ b,strong,th,dt,legend,summary,optgroup{font-weight:400}
 .offline-note h2{font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.2;margin-bottom:var(--space-sm)}
 .offline-note p{color:var(--muted)}
 .private-conversation .private-where{margin-top:calc(-1 * var(--space-sm));color:var(--muted);font-size:var(--text-sm)}
+
+/* Easier reading (8 Dec 2026): the smallest text one pixel larger everywhere: spaced capitals, links, buttons,
+   menu, captions and the footer. The homepage keeps its own, already larger, sizes. */
+:root{--text-sm:.9375rem;--text-xs:.875rem;--text-label:.75rem}
+.eyebrow,.meet-band .meet-text p.eyebrow,.curated-meta,.how-number,.service-item .service-number{font-size:.75rem}
+.small-link,.text-link{font-size:.75rem}
+.button{font-size:.8125rem}
+.header-inline a{font-size:.875rem}
+.language-menu{font-size:.8125rem}
+.footer-pages a,.footer-contact a{font-size:.8125rem}
+.approach-list a{font-size:.875rem}
+/* With the larger text, the chapter links on a home's page need a little more room on small laptops (French, around
+   1024px): up to 1100px the bar shows the home's name without its price, as it already does on tablets. */
+@media(min-width:1001px) and (max-width:1100px){.bar-identity span:last-child{display:none}}
