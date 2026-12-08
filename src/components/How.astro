@@ -6,6 +6,8 @@ import Photo from './Photo.astro';import Enquiry from './Enquiry.astro';import A
 import {ui} from '../data/ui';import {type Language} from '../lib/routes';import {homepage} from '../data/homepage';
 interface Props{lang:Language;}
 const {lang}=Astro.props;const t=ui[lang];
+// Steps are numbered I, II, III… (8 Dec 2026, with the new buying steps).
+const roman=(n:number)=>['I','II','III','IV','V','VI','VII','VIII','IX','X'][n]??String(n+1);
 ---
 <section class="opener door-opener wrap" aria-labelledby="how-title">
  <div class="opener-title"><p class="eyebrow">{t.howEyebrow}</p><h1 id="how-title">{t.howHeading}</h1><p class="lead">{t.howIntro}</p>
@@ -16,8 +18,8 @@ const {lang}=Astro.props;const t=ui[lang];
 <div id="buying" class="how-part">
  <header class="how-part-head wrap"><p class="eyebrow">{t.howBuyingLink.toUpperCase()}</p><h2>{t.buyHeading}</h2><p class="lead">{t.buyIntro}</p></header>
  <section class="steps-section wrap" aria-labelledby="buy-steps">
-  <div><h3 id="buy-steps" class="how-subhead">{t.buyStepsHeading}</h3></div>
-  <ol class="steps">{t.buySteps.map(([title,text],i)=><li><span class="step-number" aria-hidden="true">{i+1}</span><div><h4>{title}</h4><p>{text}</p></div></li>)}</ol>
+  <div><h3 id="buy-steps" class="how-subhead">{t.buyStepsHeading}{t.buyStepsNote&&<em class="subhead-note">{t.buyStepsNote}</em>}</h3></div>
+  <ol class="steps">{t.buySteps.map(([title,text],i)=><li><span class="step-number" aria-hidden="true">{roman(i)}</span><div><h4>{title}</h4><p>{text}</p></div></li>)}</ol>
  </section>
  <section class="why wrap" aria-labelledby="buy-why">
   <h3 id="buy-why" class="how-subhead">{t.buyWhyHeading}</h3>
@@ -30,7 +32,7 @@ const {lang}=Astro.props;const t=ui[lang];
  <header class="how-part-head wrap"><p class="eyebrow">{t.howSellingLink.toUpperCase()}</p><h2>{t.sellPageHeading}</h2><p class="lead">{t.sellPageIntro}</p></header>
  <section class="steps-section wrap" aria-labelledby="sell-steps">
   <div><h3 id="sell-steps" class="how-subhead">{t.sellStepsHeading}</h3>{t.sellIntro&&<p>{t.sellIntro}</p>}</div>
-  <ol class="steps">{t.sellSteps.map(([title,text],i)=><li><span class="step-number" aria-hidden="true">{i+1}</span><div><h4>{title}</h4><p>{text}</p></div></li>)}</ol>
+  <ol class="steps">{t.sellSteps.map(([title,text],i)=><li><span class="step-number" aria-hidden="true">{roman(i)}</span><div><h4>{title}</h4><p>{text}</p></div></li>)}</ol>
  </section>
  <section class="why wrap" aria-labelledby="sell-why">
   <h3 id="sell-why" class="how-subhead">{t.sellWhyHeading}</h3>

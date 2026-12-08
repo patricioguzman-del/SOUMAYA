@@ -260,35 +260,27 @@ export const ui = {
   "buyEyebrow": "BUYING IN IBIZA",
   "buyHeading": "I’m on your side, and only yours.",
   "buyIntro": "I look for you, tell you honestly what I see, and look after you until the house is yours. You can ask me anything, however small.",
-  "buyStepsHeading": "From our first talk to your keys.",
+  "buyStepsHeading": "From the first message to the keys.",
   "buySteps": [
    [
-    "Getting to know you",
-    "How you want to live, the rhythm of your year, your budget and what matters most."
+    "A reply from me, within two hours",
+    "Not an assistant, not an automatic email. Me, by WhatsApp, email or phone, whichever suits you."
    ],
    [
-    "Looking, for you",
-    "I search the island and ask the people I know: owners, architects, other agents. You don’t have to."
+    "A first conversation, wherever you are",
+    "By phone or video call, from home or from the office. We talk about the life you want here: village or sea, quiet or lively, close to a school or far from everything. I tell you honestly what the island can offer."
    ],
    [
-    "A short list, honestly",
-    "Only the homes worth your time, with what I love about each one and what worries me."
+    "Your search, in your words",
+    "We go over every detail together until it is exactly right. Only then do I start looking."
    ],
    [
-    "Visiting together",
-    "One or two unhurried days around your trip. I take you to each house myself."
+    "I search. You choose.",
+    "Homes that are published, and homes that never will be. I sift through them all, so you only see the ones worth your journey."
    ],
    [
-    "Peace of mind",
-    "Lawyers and architects I trust check everything before you commit. I studied law, and I read every document with you, so nothing surprises you."
-   ],
-   [
-    "Agreeing the price",
-    "I talk to the other side for you, calmly, so you get a fair price without the stress."
-   ],
-   [
-    "The keys, and beyond",
-    "I’m there at the signing, and still there after: builders, gardeners, a good plumber, whatever you need."
+    "Beside you, to the keys and beyond",
+    "I take you to every viewing, negotiate on your side and read every document with you. Afterwards, I introduce you to the builders, gardeners and plumbers I trust."
    ]
   ],
   "buyWhyHeading": "Why it helps to have me with you",
@@ -358,8 +350,8 @@ export const ui = {
     "A chef, a boat, a babysitter, a table somewhere lovely, or help if something breaks. Just call me."
    ]
   ],
-  "rentBridgeHeading": "Rent first, then buy.",
-  "rentBridgeCopy": "A holiday is the best way to find out where you’d love to live. Many of my buyers first came for a holiday, and if you fall for the island, I’m here.",
+  "rentBridgeHeading": "It often begins with a holiday.",
+  "rentBridgeCopy": "A villa for the summer, a favourite beach, a table you keep coming back to. Many of my guests fall in love with the island, and the next conversation is about a home of their own. When that moment comes, I’m already beside you.",
   "rentBridgeLink": "Buying in Ibiza",
   "rentFormHeading": "Tell me about your stay.",
   "aboutBio": [
@@ -369,7 +361,17 @@ export const ui = {
    "Fluent in French, English, Spanish and Arabic, I work comfortably with an international clientele, offering a personalised approach built on trust, discretion, professionalism and a deep understanding of each client’s expectations.",
    "My philosophy is simple: combining expertise, integrity and an intimate knowledge of the market to deliver a truly exceptional and seamless experience."
   ],
-  "langAr": "Arabic"
+  "langAr": "Arabic",
+  "buyStepsNote": "No surprises along the way.",
+  "promiseHeading": "You’ll always speak to me.",
+  "promiseNote": "Never to a switchboard.",
+  "promiseCopy": "I reply within two hours, and I stay your one point of contact, from the first message to the keys.",
+  "fewHeading": "Few clients. Full attention.",
+  "fewCopy": "I take on only a handful of searches at a time. It’s the only way I know to do this well.",
+  "offlineHeading": "The loveliest homes are rarely online.",
+  "offlineCopy": "I know many owners on the island. Some are ready to sell; others are only beginning to wonder. Some of the homes I show you will never be published.",
+  "heroReassure": "I reply within two hours · A first conversation, with no obligation",
+  "privateWhere": "In Ibiza, or a call wherever you are."
  },
  "es": {
   "properties": "Casas en venta",
@@ -630,35 +632,27 @@ export const ui = {
   "buyEyebrow": "COMPRAR EN IBIZA",
   "buyHeading": "Estoy de tu lado, y solo del tuyo.",
   "buyIntro": "Busco por ti, te digo con sinceridad lo que veo y te acompaño hasta que la casa es tuya. Puedes preguntarme cualquier cosa, por pequeña que sea.",
-  "buyStepsHeading": "De la primera charla a la entrega de llaves.",
+  "buyStepsHeading": "Del primer mensaje a las llaves.",
   "buySteps": [
    [
-    "Conocerte",
-    "Cómo quieres vivir, el ritmo de tu año, tu presupuesto y lo que más te importa."
+    "Mi respuesta, en menos de dos horas",
+    "Sin asistentes ni correos automáticos. Yo, por WhatsApp, correo o teléfono, como prefieras."
    ],
    [
-    "Buscar por ti",
-    "Busco en toda la isla y pregunto a la gente que conozco: propietarios, arquitectos, otros agentes. Tú no tienes que hacer nada."
+    "Una primera conversación, estés donde estés",
+    "Por teléfono o videollamada, desde casa o desde la oficina. Hablamos de la vida que quieres aquí: pueblo o mar, calma o ambiente, cerca de un colegio o lejos de todo. Te digo con sinceridad lo que la isla puede ofrecerte."
    ],
    [
-    "Solo lo que merece la pena",
-    "Solo las casas que merecen tu tiempo, con lo que me encanta de cada una y lo que me preocupa."
+    "Tu búsqueda, con tus palabras",
+    "Repasamos juntos cada detalle hasta que esté exactamente como lo quieres. Solo entonces empiezo a buscar."
    ],
    [
-    "Visitarlas juntos",
-    "Uno o dos días sin prisas, organizados según tu viaje. Yo misma te llevo a cada casa."
+    "Yo busco. Tú eliges.",
+    "Casas publicadas y casas que nunca lo estarán. Las reviso todas para que solo veas las que merecen tu viaje."
    ],
    [
-    "Con total tranquilidad",
-    "Abogados y arquitectos de mi confianza lo revisan todo antes de que te comprometas. Estudié derecho y leo cada documento contigo, para que nada te sorprenda."
-   ],
-   [
-    "El precio justo",
-    "Hablo con la otra parte por ti, con calma, para que consigas un precio justo sin estrés."
-   ],
-   [
-    "Las llaves, y después",
-    "Estoy contigo en la firma, y también después: obras, jardín, un buen fontanero, lo que necesites."
+    "A tu lado, hasta las llaves y después",
+    "Te acompaño a cada visita, negocio de tu lado y leo contigo cada documento. Después, te presento a constructores, jardineros y fontaneros de mi confianza."
    ]
   ],
   "buyWhyHeading": "Lo que te aporto",
@@ -728,8 +722,8 @@ export const ui = {
     "Un chef, un barco, una niñera, una mesa en un sitio bonito, o ayuda si algo se estropea. Solo tienes que llamarme."
    ]
   ],
-  "rentBridgeHeading": "Alquilar primero, comprar después.",
-  "rentBridgeCopy": "Unas vacaciones son la mejor manera de descubrir dónde te encantaría vivir. Muchos de mis compradores vinieron primero de vacaciones, y si te enamoras de la isla, aquí estoy.",
+  "rentBridgeHeading": "Muchas veces empieza con unas vacaciones.",
+  "rentBridgeCopy": "Una villa para el verano, una playa favorita, una mesa a la que siempre vuelves. Muchos de mis huéspedes se enamoran de la isla, y la siguiente conversación es sobre una casa propia. Cuando llega ese momento, ya estoy a tu lado.",
   "rentBridgeLink": "Comprar en Ibiza",
   "rentFormHeading": "Háblame de tu estancia.",
   "aboutBio": [
@@ -739,7 +733,17 @@ export const ui = {
    "Hablo con fluidez francés, inglés, español y árabe, y trabajo con naturalidad con una clientela internacional, ofreciendo un trato personalizado basado en la confianza, la discreción, la profesionalidad y una comprensión profunda de las expectativas de cada cliente.",
    "Mi filosofía es sencilla: unir experiencia, integridad y un conocimiento profundo del mercado para ofrecer una experiencia verdaderamente excepcional y sin complicaciones."
   ],
-  "langAr": "árabe"
+  "langAr": "árabe",
+  "buyStepsNote": "Sin sorpresas por el camino.",
+  "promiseHeading": "Siempre hablarás conmigo.",
+  "promiseNote": "Nunca con una centralita.",
+  "promiseCopy": "Te respondo en menos de dos horas y soy tu única interlocutora, del primer mensaje a las llaves.",
+  "fewHeading": "Pocos clientes. Toda mi atención.",
+  "fewCopy": "Solo acepto unas pocas búsquedas a la vez. Es la única forma que conozco de hacerlo bien.",
+  "offlineHeading": "Las casas más bonitas casi nunca están en internet.",
+  "offlineCopy": "Conozco a muchos propietarios en la isla. Algunos están listos para vender; otros apenas empiezan a planteárselo. Algunas de las casas que te enseñe nunca se publicarán.",
+  "heroReassure": "Respondo en menos de dos horas · Una primera conversación, sin compromiso",
+  "privateWhere": "En Ibiza, o con una llamada, estés donde estés."
  },
  "fr": {
   "properties": "Maisons à vendre",
@@ -1000,35 +1004,27 @@ export const ui = {
   "buyEyebrow": "ACHETER À IBIZA",
   "buyHeading": "Je suis de votre côté, et seulement du vôtre.",
   "buyIntro": "Je cherche pour vous, je vous dis honnêtement ce que je vois, et je vous accompagne jusqu’à ce que la maison soit à vous. Vous pouvez tout me demander, même les plus petites choses.",
-  "buyStepsHeading": "De notre premier échange à vos clés.",
+  "buyStepsHeading": "Du premier message à la remise des clés.",
   "buySteps": [
    [
-    "Faire connaissance",
-    "Comment vous voulez vivre, le rythme de votre année, votre budget et ce qui compte le plus."
+    "Ma réponse, en moins de deux heures",
+    "Ni assistant, ni e-mail automatique. Moi, par WhatsApp, e-mail ou téléphone, comme vous le préférez."
    ],
    [
-    "Chercher pour vous",
-    "Je cherche sur toute l’île et j’interroge les personnes que je connais : propriétaires, architectes, autres agents. Vous n’avez rien à faire."
+    "Un premier échange, où que vous soyez",
+    "Par téléphone ou en visio, depuis chez vous ou depuis le bureau. Nous parlons de la vie que vous souhaitez ici : village ou mer, calme ou animation, près d’une école ou loin de tout. Je vous dis franchement ce que l’île peut vous offrir."
    ],
    [
-    "Une sélection, en toute franchise",
-    "Seulement les maisons qui méritent votre temps, avec ce que j’aime dans chacune et ce qui m’inquiète."
+    "Votre recherche, avec vos mots",
+    "Nous passons chaque détail en revue ensemble, jusqu’à ce que tout soit juste. Alors seulement, je commence à chercher."
    ],
    [
-    "Visiter ensemble",
-    "Une ou deux journées sans précipitation, organisées autour de votre voyage. Je vous emmène moi-même dans chaque maison."
+    "Je cherche. Vous choisissez.",
+    "Des maisons publiées, et d’autres qui ne le seront jamais. Je les passe toutes au crible, pour ne vous montrer que celles qui valent le voyage."
    ],
    [
-    "L’esprit tranquille",
-    "Des avocats et des architectes de confiance vérifient tout avant que vous ne vous engagiez. J’ai étudié le droit et je lis chaque document avec vous, pour que rien ne vous surprenne."
-   ],
-   [
-    "Le juste prix",
-    "Je parle à l’autre partie pour vous, calmement, pour que vous obteniez un prix juste sans stress."
-   ],
-   [
-    "Les clés, et après",
-    "Je suis là à la signature, et encore après : travaux, jardin, un bon plombier, tout ce dont vous avez besoin."
+    "À vos côtés, jusqu’aux clés et au-delà",
+    "Je vous accompagne à chaque visite, je négocie pour vous et je lis chaque document avec vous. Ensuite, je vous présente les artisans, jardiniers et plombiers en qui j’ai confiance."
    ]
   ],
   "buyWhyHeading": "Ce que je vous apporte",
@@ -1098,8 +1094,8 @@ export const ui = {
     "Un chef, un bateau, une baby-sitter, une table dans un bel endroit, ou de l’aide si quelque chose ne marche pas. Il suffit de m’appeler."
    ]
   ],
-  "rentBridgeHeading": "Louer d’abord, acheter ensuite.",
-  "rentBridgeCopy": "Des vacances sont le meilleur moyen de découvrir où vous aimeriez vivre. Beaucoup de mes acheteurs sont d’abord venus en vacances, et si l’île vous séduit, je suis là.",
+  "rentBridgeHeading": "Souvent, tout commence par des vacances.",
+  "rentBridgeCopy": "Une villa pour l’été, une plage préférée, une table où l’on revient toujours. Beaucoup de mes hôtes ont un coup de cœur pour l’île, et la conversation suivante porte sur une maison à soi. Quand ce moment arrive, je suis déjà à vos côtés.",
   "rentBridgeLink": "Acheter à Ibiza",
   "rentFormHeading": "Parlez-moi de votre séjour.",
   "aboutBio": [
@@ -1109,6 +1105,16 @@ export const ui = {
    "Parlant couramment le français, l’anglais, l’espagnol et l’arabe, j’accompagne avec aisance une clientèle internationale, en offrant une approche personnalisée fondée sur la confiance, la discrétion, le professionnalisme et une compréhension fine des attentes de chaque client.",
    "Ma philosophie est simple : allier expertise, intégrité et connaissance intime du marché pour offrir une expérience véritablement exceptionnelle et sans accroc."
   ],
-  "langAr": "arabe"
+  "langAr": "arabe",
+  "buyStepsNote": "Sans surprise en chemin.",
+  "promiseHeading": "Vous parlerez toujours avec moi.",
+  "promiseNote": "Jamais avec un standard.",
+  "promiseCopy": "Je vous réponds en moins de deux heures, et je reste votre seule interlocutrice, du premier message à la remise des clés.",
+  "fewHeading": "Peu de clients. Toute mon attention.",
+  "fewCopy": "Je ne mène que quelques recherches à la fois. C’est la seule façon que je connaisse de bien faire ce métier.",
+  "offlineHeading": "Les plus belles maisons sont rarement en ligne.",
+  "offlineCopy": "Je connais de nombreux propriétaires sur l’île. Certains sont prêts à vendre ; d’autres commencent tout juste à y réfléchir. Certaines des maisons que je vous montrerai ne seront jamais publiées.",
+  "heroReassure": "Je réponds en moins de deux heures · Un premier échange, sans engagement",
+  "privateWhere": "À Ibiza, ou par un appel où que vous soyez."
  }
 } as const;

@@ -20,7 +20,7 @@ const showSearch=forSale.length>=8;
 const words={en:{home:'home',homes:'homes',of:'of'},es:{home:'casa',homes:'casas',of:'de'},fr:{home:'maison',homes:'maisons',of:'sur'}}[lang];
 ---
 <section class="collection-page wrap" aria-labelledby="collection-title">
- <div class="page-intro"><p class="eyebrow">{t.tagline}</p><h1 id="collection-title">{t.properties}</h1><p>{t.collectionIntro}</p></div>
+ <div class="page-intro"><p class="eyebrow">{t.tagline}</p><h1 id="collection-title">{t.properties}</h1><p>{t.collectionIntro}</p><div class="offline-note"><h2>{t.offlineHeading}</h2><p>{t.offlineCopy}</p></div></div>
  {showSearch&&<Fragment>
  <form class="search-tools" data-search role="search" aria-label={t.forSaleTitle} data-words={JSON.stringify(words)}>
   <div class="search-field"><label for="search-area">{t.filterArea}</label><select id="search-area" name="area"><option value="">{t.filterAnyArea}</option>{areas.filter(area=>countIn(area.id)>0).map(area=><option value={area.id}>{area[lang].title} ({countIn(area.id)})</option>)}</select></div>

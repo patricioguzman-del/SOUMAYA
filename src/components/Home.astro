@@ -26,6 +26,7 @@ const factsOf=(listing:Listing)=>[listing.bedrooms?`${listing.bedrooms} ${t.fact
   <h1 id="home-title">{t.homeTitle}</h1>
   <p class="hero-lead">{t.homeLead}</p>
   <div class="hero-buttons"><ArrowLink class="button solid" href={route(lang,'contact')}>{t.startSearch}</ArrowLink><a class="button" href={route(lang,'properties')}>{t.properties}</a></div>
+  <p class="hero-reassure">{t.heroReassure}</p>
  </div>
 </section>
 
@@ -36,6 +37,12 @@ const factsOf=(listing:Listing)=>[listing.bedrooms?`${listing.bedrooms} ${t.fact
 
 <section class="doors wrap" aria-label={`${t.navBuy} · ${t.navSell} · ${t.navRent}`}>
  {t.doors.map(([title,text,action],i)=><a class="door" href={doorHref(i)}><ServiceIcon index={doorIcons[i]}/><h2>{title}</h2><p>{text}</p><span class="small-link door-link">{action} <span aria-hidden="true">→</span></span></a>)}
+</section>
+
+<section class="promise wrap" aria-label={t.promiseHeading}>
+ {/* 8 Dec 2026, inspired by the way Soumaya works: one person all the way, and only a few searches at a time. */}
+ <div><h2>{t.promiseHeading}<em class="subhead-note">{t.promiseNote}</em></h2><p>{t.promiseCopy}</p></div>
+ <div><h2>{t.fewHeading}</h2><p>{t.fewCopy}</p></div>
 </section>
 
 <section class="curated wrap" aria-labelledby="curated-title">
@@ -54,6 +61,6 @@ const factsOf=(listing:Listing)=>[listing.bedrooms?`${listing.bedrooms} ${t.fact
 </section>
 
 <section class="private-conversation wrap" aria-labelledby="private-title">
- <p class="eyebrow">{t.privateEyebrow}</p><h2 id="private-title">{t.privateHeading}</h2><p>{t.privateCopy}</p>
+ <p class="eyebrow">{t.privateEyebrow}</p><h2 id="private-title">{t.privateHeading}</h2><p>{t.privateCopy}</p><p class="private-where">{t.privateWhere}</p>
  <ArrowLink class="button solid" href={route(lang,'contact')}>{t.startSearch}</ArrowLink>
 </section>
