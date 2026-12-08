@@ -1599,3 +1599,9 @@ b,strong,th,dt,legend,summary,optgroup{font-weight:400}
 /* Selected homes on phones (8 Dec): one link under the title, "See all homes for sale". Speak with Soumaya is a tap away
    in the menu and closes the page, so the two links no longer stack one above the other. */
 @media(max-width:760px){.home-editorial .section-head .note-link{display:none}}
+/* About (8 Dec 2026): the portrait stays in view while reading, and moves down with the menu bar when it slides back, so the bar never covers her face. */
+@media(min-width:861px){
+ .about-portrait{top:var(--space-xl);transition:top 320ms var(--ease-out)}
+ body:has(.header:not(.is-tucked)) .about-portrait{top:calc(94px + var(--space-xl))}
+}
+@media(prefers-reduced-motion:reduce){.about-portrait{transition:none}}

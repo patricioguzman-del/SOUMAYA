@@ -12,6 +12,7 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 - Before every push: `npm test` and `npm run build` must pass (0 errors). The test "the company details are filled in" is a known TODO until the legal details arrive.
 - Check layout changes at phone width (390px) and desktop (1280px), in all three languages. Look for overflow and squeezed text.
 - Commit messages say in plain words what changed for visitors.
+- Since 8 Dec 2026, IndexNow tells Bing which pages changed after each push to `main` and once a day (`.github/workflows/indexnow.yml`, `scripts/indexnow.mjs`; key file in `public/`, build marker `/build.txt`). Google Search Console and Bing Webmaster Tools are set up (Patricio's accounts).
 
 ## Where things are
 
@@ -57,5 +58,6 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 ## Still pending
 
 - Legal company details; French texts for the listings. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
-- Google Business Profile for Soumaya (being prepared 7 Dec).
+- Google Business Profile for Soumaya (being prepared 7 Dec); once it exists, add its link as `sameAs` in `src/lib/structured-data.ts`.
+- Decided 8 Dec: her Sotheby's profile does not link to Solera. Don't suggest it again.
 

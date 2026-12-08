@@ -8,3 +8,4 @@ dist/
 # Synced from AUBA on every build (scripts/sync-auba.mjs). Never edit or commit.
 public/images/
 src/data/auba/
+.indexnow/

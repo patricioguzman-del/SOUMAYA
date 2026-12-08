@@ -1,0 +1,35 @@
+# IndexNow (added 8 Dec 2026): after each change goes live, and once a day, tell Bing which pages changed.
+# See scripts/indexnow.mjs. Nothing here builds or publishes the site.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: node scripts/indexnow.mjs
+        env:
+          WAIT_FOR_SHA: ${{ github.event_name == 'push' && github.sha || '' }}
+      - uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
