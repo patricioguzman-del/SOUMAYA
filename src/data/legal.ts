@@ -21,6 +21,9 @@ export const company={
  privacyUpdated:{en:'3 December 2026',es:'3 de diciembre de 2026',fr:'3 décembre 2026'}
 };
 export const placeholdersRemain=()=>Object.values(company).some(value=>typeof value==='string'&&/^\[.*\]$/.test(value));
+// While a [placeholder] remains (8 Dec 2026), the legal notice and privacy pages stay out of search results and the
+// sitemap; they still open from the footer. They return to search by themselves once the company details are filled in.
+export const hiddenFromSearch=(page:string)=>(page==='legal'||page==='privacy')&&placeholdersRemain();
 
 type Section=[heading:string,paragraphs:string[]];
 export interface LegalPage{title:string;meta:string;intro:string;sections:Section[]}
