@@ -16,7 +16,7 @@ export const seo:Record<Language,Record<SeoPage,Entry>>={
   how:{title:'Buying or selling a home in Ibiza: how I work',description:'How I work with buyers and sellers in Ibiza, personally, from the first conversation to the notary.'},
   rentals:{title:'Holiday villa rentals in Ibiza, chosen for you',description:'Holiday villa rentals in Ibiza: tell me your dates and I’ll find the villa, checked in person and with a tourist licence.'},
   about:{title:'Soumaya, real estate advisor in Ibiza',description:'Soumaya, independent real estate advisor in Ibiza: a personal, discreet approach to buying, selling and renting homes on the island.'},
-  contact:{title:'Contact Soumaya, real estate advisor in Ibiza',description:'Speak with Soumaya about buying, selling or renting a home in Ibiza.'}
+  contact:{title:'Contact Soumaya, real estate advisor in Ibiza',description:'Buying, selling or renting a home in Ibiza? Write, call or send a WhatsApp. I reply within two hours.'}
  },
  es:{
   home:{title:'Inmobiliaria en Ibiza: villas y casas en venta',description:'Tu asesora inmobiliaria personal en Ibiza: villas y casas en venta, la venta de tu casa y alquiler de villas vacacionales, desde la primera conversación hasta las llaves.'},
@@ -24,7 +24,7 @@ export const seo:Record<Language,Record<SeoPage,Entry>>={
   how:{title:'Comprar o vender casa en Ibiza: cómo trabajo',description:'Cómo trabajo con compradores y vendedores en Ibiza, de forma personal, desde la primera conversación hasta el notario.'},
   rentals:{title:'Alquiler de villas vacacionales en Ibiza',description:'Alquiler de villas vacacionales en Ibiza: dime tus fechas y encontraré la villa, revisada en persona y con licencia turística.'},
   about:{title:'Soumaya, asesora inmobiliaria en Ibiza',description:'Soumaya, asesora inmobiliaria independiente en Ibiza: un enfoque personal y discreto para comprar, vender y alquilar casas en la isla.'},
-  contact:{title:'Contacto con Soumaya, asesora inmobiliaria en Ibiza',description:'Habla con Soumaya sobre comprar, vender o alquilar una casa en Ibiza.'}
+  contact:{title:'Contacto con Soumaya, asesora inmobiliaria en Ibiza',description:'¿Comprar, vender o alquilar una casa en Ibiza? Escríbeme, llámame o mándame un WhatsApp. Respondo en menos de dos horas.'}
  },
  fr:{
   home:{title:'Immobilier à Ibiza : villas et maisons à vendre',description:'Votre conseillère immobilière personnelle à Ibiza : villas et maisons à vendre, vente de votre maison et location de villas de vacances, de la première conversation à la remise des clés.'},
@@ -32,7 +32,7 @@ export const seo:Record<Language,Record<SeoPage,Entry>>={
   how:{title:'Acheter ou vendre une maison à Ibiza : ma méthode',description:'Comment je travaille avec acheteurs et vendeurs à Ibiza, personnellement, de la première conversation jusqu’au notaire.'},
   rentals:{title:'Location de villas de vacances à Ibiza',description:'Location de villas de vacances à Ibiza : donnez-moi vos dates, je trouverai la villa, vérifiée en personne et avec licence touristique.'},
   about:{title:'Soumaya, conseillère immobilière à Ibiza',description:'Soumaya, conseillère immobilière indépendante à Ibiza : une approche personnelle et discrète pour acheter, vendre et louer une maison sur l’île.'},
-  contact:{title:'Contacter Soumaya, conseillère immobilière à Ibiza',description:'Parlez avec Soumaya de l’achat, de la vente ou de la location d’une maison à Ibiza.'}
+  contact:{title:'Contacter Soumaya, conseillère immobilière à Ibiza',description:'Acheter, vendre ou louer une maison à Ibiza ? Écrivez-moi, appelez-moi ou envoyez-moi un WhatsApp. Je réponds en moins de deux heures.'}
  }
 };
 
@@ -45,14 +45,20 @@ function placeOf(listing:Listing){
 }
 
 // Title: "Can Sur · For sale in Santa Eulalia, Ibiza".
+// Plots keep their English names on the page, but Spanish and French titles say Parcela / Terrain (8 Dec 2026),
+// and a name that already holds the place is not followed by it again.
 export function homeTitle(listing:Listing,lang:Language){
  const {near,place}=placeOf(listing);
+ const name=lang==='es'?listing.es.name.replace(/^Plot with project in /,'Parcela con proyecto en ').replace(/^Plot /,'Parcela ')
+  :lang==='fr'?listing.fr.name.replace(/^Plot with project in /,'Terrain avec projet à ').replace(/^Plot /,'Terrain ')
+  :listing.en.name;
+ const named=name.endsWith(place);
  const where={
-  en:`For sale ${near?'near':'in'} ${place}, Ibiza`,
-  es:`En venta ${near?'cerca de':'en'} ${place}, Ibiza`,
-  fr:`À vendre ${near?'près de':'à'} ${place}, Ibiza`
+  en:named?'For sale in Ibiza':`For sale ${near?'near':'in'} ${place}, Ibiza`,
+  es:named?'En venta en Ibiza':`En venta ${near?'cerca de':'en'} ${place}, Ibiza`,
+  fr:named?'À vendre à Ibiza':`À vendre ${near?'près de':'à'} ${place}, Ibiza`
  }[lang];
- return `${listing[lang].name} · ${where}`;
+ return `${name} · ${where}`;
 }
 
 // Description: the facts first, so they show even when Google cuts the text short, then the home's own summary.
@@ -63,7 +69,25 @@ export function homeDescription(listing:Listing,lang:Language){
  const built={en:'built',es:'construidos',fr:'construits'}[lang];
  const facts=[priceOf(listing.price,lang),listing.bedrooms?`${listing.bedrooms} ${beds}`:'',listing.builtArea?`${number(Math.round(listing.builtArea),lang)} m² ${built}`:''].filter(Boolean).join(' · ');
  if(lang==='fr'&&listing.frenchPending){
-  return `${facts}. À vendre ${near?'près de':'à'} ${place}, Ibiza. Une maison sélectionnée par Soumaya, votre conseillère immobilière personnelle à Ibiza.`;
+  return `${facts}. À vendre ${near?'près de':'à'} ${place}. Une maison sélectionnée par Soumaya, conseillère immobilière à Ibiza.`;
  }
- return `${facts}. ${listing[lang].summary}`;
+ const summary=shortSummary(listing[lang].summary,155-facts.length);
+ const where={en:`For sale ${near?'near':'in'} ${place}, Ibiza.`,es:`En venta ${near?'cerca de':'en'} ${place}, Ibiza.`,fr:`À vendre ${near?'près de':'à'} ${place}, Ibiza.`}[lang];
+ return `${facts}. ${summary||where}`;
+}
+
+// Google shows about 155 characters (8 Dec 2026): the home's first sentence, and if it is too long,
+// that sentence up to a comma, so the line always ends on a full stop and never mid-word.
+// With no comma that fits, the facts are followed by where the home is.
+function shortSummary(summary:string,room:number){
+ const first=summary.split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/,'');
+ if(first.length+1<=room)return `${first}.`;
+ const parts=first.split(', ');
+ for(let n=parts.length-1;n>0;n--){
+  const kept=parts.slice(0,n).join(', ');
+  // Never stop inside a list ("nine bedrooms, a large pool"): the last part kept may not be a list item.
+  const listItem=n>1&&/^(an?|un|una|unos|unas|\d|two|three|four|five|six|seven|eight|nine|ten|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b/i.test(parts[n-1]);
+  if(kept.length+1<=room&&kept.length>=40&&!listItem)return `${kept}.`;
+ }
+ return '';
 }

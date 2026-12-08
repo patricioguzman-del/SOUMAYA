@@ -16,7 +16,8 @@ test('the company details are filled in',{todo:placeholdersRemain()?'company det
 });
 
 // 8 Dec 2026: a legal page with a [placeholder] in it stays out of search results and the sitemap, and comes back by itself.
-test('legal pages with placeholders are kept out of search, and only those',()=>{
+test('legal pages with placeholders and the cookies page are kept out of search, and only those',()=>{
  for(const page of ['legal','privacy'])assert.equal(hiddenFromSearch(page),placeholdersRemain(),`${page}: should be hidden exactly while placeholders remain`);
- for(const page of ['home','properties','how','rentals','about','contact','cookies','property'])assert.equal(hiddenFromSearch(page),false,`${page} must stay in search`);
+ assert.equal(hiddenFromSearch('cookies'),true,'cookies stays out of search');
+ for(const page of ['home','properties','how','rentals','about','contact','property'])assert.equal(hiddenFromSearch(page),false,`${page} must stay in search`);
 });
