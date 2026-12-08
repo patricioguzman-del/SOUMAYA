@@ -5,6 +5,8 @@ import Photo from './Photo.astro';import Enquiry from './Enquiry.astro';import A
 import {ui} from '../data/ui';import {route,type Language} from '../lib/routes';
 interface Props{lang:Language;}
 const {lang}=Astro.props;const t=ui[lang];
+// Steps in Roman numerals, as on How I work (8 Dec).
+const roman=(n:number)=>['I','II','III','IV','V','VI','VII','VIII','IX','X'][n]??String(n+1);
 ---
 <section class="opener door-opener wrap" aria-labelledby="rent-title">
  <div class="opener-title"><p class="eyebrow">{t.rentPageEyebrow}</p><h1 id="rent-title">{t.rentHeading}</h1><p class="lead">{t.rentIntro}</p><div class="hero-buttons"><ArrowLink class="button solid" href="#contact">{t.rentLink}</ArrowLink></div></div>
@@ -12,7 +14,7 @@ const {lang}=Astro.props;const t=ui[lang];
 </section>
 <section class="steps-section wrap" aria-labelledby="rent-steps">
  <div><h2 id="rent-steps">{t.rentStepsHeading}</h2></div>
- <ol class="steps">{t.rentSteps.map(([title,text],i)=><li><span class="step-number" aria-hidden="true">{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+ <ol class="steps">{t.rentSteps.map(([title,text],i)=><li><span class="step-number" aria-hidden="true">{roman(i)}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
 </section>
 <section class="private-band" aria-labelledby="bridge-heading"><div class="wrap private-band-inner"><h2 id="bridge-heading">{t.rentBridgeHeading}</h2><div><p>{t.rentBridgeCopy}</p><ArrowLink class="small-link" href={route(lang,'buy')}>{t.rentBridgeLink}</ArrowLink></div></div></section>
 <Enquiry lang={lang} intent="rent" heading={t.rentFormHeading} alone/>
