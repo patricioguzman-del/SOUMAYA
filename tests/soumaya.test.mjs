@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {englishHash} from '../src/lib/hash.ts';
 import {enquiryText,emailLink,whatsappLink,validateEnquiry} from '../src/lib/enquiry.ts';
 import {route,resolvePage,languages} from '../src/lib/routes.ts';
 import {brand} from '../src/data/brand.ts';
@@ -55,5 +56,32 @@ test('synced listings: public only, no AUBA mentions, photographs present',{skip
   assert.doesNotMatch(JSON.stringify(listing),/\bauba(?![a-z])|aubaibiza/i,listing.reference);
   assert.equal(listing.advisor,undefined);
   for(const key of [listing.heroImage,listing.cardImage]){assert.ok(images[key],key);assert.ok(existsSync(new URL(`../public/images/${key}-1600.webp`,import.meta.url))||images[key].width<1600,key);}
+ }
+});
+
+// Solera's own text for each home (src/data/homes/, 10 Dec 2026): Solera's wording of the facts AUBA holds.
+test('Solera’s own home texts fit their homes, French complete and typeset, written from AUBA’s current English',{skip:!synced&&'run npm run sync first'},()=>{
+ const listings=JSON.parse(read('../src/data/auba/listings.json'));const dir=new URL('../src/data/homes/',import.meta.url);
+ if(!existsSync(dir))return;
+ const strings=value=>typeof value==='string'?[value]:Array.isArray(value)?value.flatMap(strings):value&&typeof value==='object'?Object.values(value).flatMap(strings):[];
+ for(const file of readdirSync(dir).filter(name=>name.endsWith('.json'))){
+  const reference=file.replace(/\.json$/,'');const mine=JSON.parse(read(`../src/data/homes/${file}`));
+  const listing=listings.find(item=>item.reference===reference);assert.ok(listing,`${reference}: no such public home on AUBA`);
+  assert.equal(mine.sourceHash,englishHash(listing),`${reference}: AUBA changed this home’s English since Solera’s text was written. Compare, update the text, then set sourceHash to ${englishHash(listing)}`);
+  for(const lang of ['en','es','fr'])for(const key of Object.keys(mine[lang]??{})){
+   assert.ok(key in listing.en,`${reference} ${lang}: ${key} is not a piece of this home’s text`);
+   if(key==='captions')assert.deepEqual(Object.keys(mine[lang].captions).sort(),Object.keys(listing.en.captions).sort(),`${reference} ${lang}: captions`);
+  }
+  assert.ok(mine.fr,`${reference}: French missing`);
+  for(const key of Object.keys(listing.en))assert.ok(key in mine.fr,`${reference} fr: ${key} missing`);
+  const all=strings(mine).join('\n');
+  assert.doesNotMatch(all,/\bauba(?![a-z])|luxur|exclusi|finest|commission/i,`${reference}: a word the site never uses`);
+  assert.doesNotMatch(strings(mine.en).join('\n'),/\bpropert/i,`${reference} en: say home, not property`);
+  assert.doesNotMatch(strings(mine.es).join('\n'),/\bpropiedad/i,`${reference} es: say casa, not propiedad`);
+  for(const text of strings(mine.fr)){
+   assert.doesNotMatch(text,/'/,`${reference} fr: curly apostrophe ’ in «${text}»`);
+   assert.doesNotMatch(text,/ [:;?!»]|« /,`${reference} fr: non-breaking space needed in «${text}»`);
+   assert.doesNotMatch(text,/\S[:;?!»]/u,`${reference} fr: space needed before : ; ? ! » in «${text}»`);
+  }
  }
 });

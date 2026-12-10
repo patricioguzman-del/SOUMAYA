@@ -103,13 +103,22 @@ if(source){
 // each stamped with the English text it was translated from. When AUBA changes the English, the French is
 // stale: the site shows English for that home until the French is updated, and this report says which.
 const listings=JSON.parse(readFileSync(join(out,'listings.json'),'utf8'));
-const frDir=join(here,'src/data/fr');const missing=[],stale=[];
+// Since 10 Dec 2026, Solera's own text for each home (src/data/homes/) holds all three languages, French included.
+const frDir=join(here,'src/data/fr');const homesDir=join(here,'src/data/homes');const missing=[],stale=[],ownMissing=[],ownStale=[];
 for(const listing of listings){
+ const home=join(homesDir,`${listing.reference}.json`);
+ if(existsSync(home)){
+  const mine=JSON.parse(readFileSync(home,'utf8'));
+  if(mine.sourceHash!==englishHash(listing))ownStale.push(listing.reference);
+  if(mine.fr)continue;
+ }else ownMissing.push(listing.reference);
  const file=join(frDir,`${listing.reference}.json`);
  if(!existsSync(file)){missing.push(listing.reference);continue;}
  const fr=JSON.parse(readFileSync(file,'utf8'));
  if(fr.sourceHash!==englishHash(listing))stale.push(listing.reference);
 }
+if(ownMissing.length)console.log(`sync-auba: Solera's own text still to write for ${ownMissing.length}: ${ownMissing.join(', ')}`);
+if(ownStale.length)console.log(`sync-auba: AUBA changed the English since Solera's text was written, check: ${ownStale.join(', ')}`);
 if(missing.length)console.log(`sync-auba: French still to write for ${missing.length}: ${missing.join(', ')}`);
 if(stale.length)console.log(`sync-auba: French out of date (English changed on AUBA) for: ${stale.join(', ')}`);
 

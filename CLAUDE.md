@@ -17,9 +17,10 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 ## Where things are
 
 - All interface and page text, EN/ES/FR: `src/data/ui.ts` (JSON inside; keep the 1-space JSON formatting).
-- Names, email, phone, domain: `src/data/brand.ts` (`agency` = Solera, `name` = Soumaya, `wordmark`, `email` = soumaya@solera-ibiza.com).
+- Names, email, phone, domain: `src/data/brand.ts` (`agency` = Solera, `name` = Soumaya, `fullName` = Soumaya Fedan Mani (approved 10 Dec), `instagram`, `wordmark`, `email` = soumaya@solera-ibiza.com).
 - Areas of the island (used by the filter and the map on home pages): `src/data/ibiza.ts`. Legal and privacy: `src/data/legal.ts`. Homepage images: `src/data/homepage.ts`.
 - Styles: `src/styles/site.css` (later rules at the end override earlier ones). Pages: `src/pages/[lang]/[...slug].astro`, routes in `src/lib/routes.ts`, redirects in `vercel.json`.
+- **Solera's own text for each home** (10 Dec 2026): `src/data/homes/<reference>.json`, EN/ES/FR, so Solera's pages are not copies of AUBA's (and of other sites built on AUBA, e.g. GOULD Properties). Same facts as AUBA, never new ones; it replaces AUBA's wording piece by piece, and its French replaces the "en anglais" note. `sourceHash` = AUBA's English it was written from: when AUBA changes, `npm run sync` and `npm test` name the home to recheck. Sample written: Ca n'Amara, Can Sur (awaiting Patricio's approval of the style before the other 36).
 - Listings are synced at build time from the AUBA repo (`scripts/sync-auba.mjs`; Vercel uses `AUBA_GITHUB_TOKEN`: one key for Production, a second read-only key "Solera previews" for Preview, added 28 Nov 2026, expires after one year: renew it on GitHub then, or branch previews stop building). Since 29 Nov, every change to AUBA's website on its `main` branch rebuilds Solera automatically (AUBA's `.github/workflows/rebuild-solera.yml` calls the Vercel deploy hook "AUBA changed", stored in AUBA as the secret `SOLERA_DEPLOY_HOOK`). Don't edit `src/data/auba/`.
 
 ## Contact form
@@ -57,7 +58,12 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 
 ## Still pending
 
-- Legal company details; French texts for the listings. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
-- Google Business Profile for Soumaya (being prepared 7 Dec); once it exists, add its link as `sameAs` in `src/lib/structured-data.ts`.
-- Decided 8 Dec: her Sotheby's profile does not link to Solera. Don't suggest it again.
+- Legal company details; French texts for the listings (now written with Solera's own text, see above). Legal notice: she is a natural person; Spanish law (LSSI art. 10) asks for name, NIF/NIE and an address; whether her home address must be shown, or another address can be used, is for her gestor/lawyer. Patricio: no home address unless legally required.
+- Rewrite every home's text in Solera's own words (36 to go) and its French.
+- Guides and FAQ pages (decided 10 Dec, to do): useful for Google and AI assistants.
+- German version: wanted later, not now (10 Dec).
+- "Luxury" searches: Patricio wants to reconsider (10 Dec); the voice rule against the word stands until he and Soumaya decide.
+- Prices on other portals differ for some homes; Casa Bloom's figures on Solera are correct (Patricio, 10 Dec): leave them. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
+- Google Business Profile for Soumaya (being prepared 7 Dec); once it exists, add its link as `sameAs` in `src/lib/structured-data.ts` (Instagram is already there).
+- Decided 8 Dec: her Sotheby's profile does not link to Solera. Don't suggest it again. 10 Dec: no mention of Sotheby's anywhere, schema included.
 
