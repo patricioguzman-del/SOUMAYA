@@ -9,7 +9,7 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 ## How changes go live
 
 - Pushing to `main` publishes the site: Vercel project "soumaya" builds from this repo.
-- Before every push: `npm test` and `npm run build` must pass (0 errors). The test "the company details are filled in" is a known TODO until the legal details arrive.
+- Before every push: `npm test` and `npm run build` must pass (0 errors).
 - Check layout changes at phone width (390px) and desktop (1280px), in all three languages. Look for overflow and squeezed text.
 - Commit messages say in plain words what changed for visitors.
 - Since 8 Dec 2026, IndexNow tells Bing which pages changed after each push to `main` and once a day (`.github/workflows/indexnow.yml`, `scripts/indexnow.mjs`; key file in `public/`, build marker `/build.txt`). Google Search Console and Bing Webmaster Tools are set up (Patricio's accounts).
@@ -40,7 +40,7 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 
 ## Voice
 
-Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agency language: "exclusive", "finest", "luxury", "secure the deal", "my network". Say **home / casa / maison**, not property / propiedad / bien (except in legal text, and the chapter label "The property" / "La propiedad" / "La propriété" on each home's page, kept by Patricio's choice on 8 Dec). One person: "my selection", never "our".
+Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agency language: "exclusive", "finest", "luxury", "secure the deal", "my network". Exception (10 Dec 2026): "luxury / de lujo / de luxe" in the Google titles of the homepage and Homes for sale only (`src/data/seo.ts`), never in page text. Say **home / casa / maison**, not property / propiedad / bien (except in legal text, and the chapter label "The property" / "La propiedad" / "La propriété" on each home's page, kept by Patricio's choice on 8 Dec). One person: "my selection", never "our".
 
 - **English:** "Let's find your home in Ibiza, together." Eyebrow "Bespoke property advice".
 - **Spanish:** "tú", neutral Spanish that reads well in Latin America (no "vosotros/sois", "niñera" not "canguro"). ¿ and ¡ always, « » for quotes, "Hola, Soumaya:".
@@ -58,11 +58,10 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 
 ## Still pending
 
-- Legal company details; French texts for the listings (now written with Solera's own text, see above). Legal notice: she is a natural person; Spanish law (LSSI art. 10) asks for name, NIF/NIE and an address; whether her home address must be shown, or another address can be used, is for her gestor/lawyer. Patricio: no home address unless legally required.
+- Legal details filled in on 10 Dec (`src/data/legal.ts`): Soumaya Fedan Mani, self-employed, trading as Solera, NIE and address, as Spanish law (LSSI art. 10) requires; the legal notice and privacy pages are back in search. A lawyer's review is still recommended.
 - Rewrite every home's text in Solera's own words (36 to go) and its French.
 - Guides and FAQ pages (decided 10 Dec, to do): useful for Google and AI assistants.
 - German version: wanted later, not now (10 Dec).
-- "Luxury" searches: Patricio wants to reconsider (10 Dec); the voice rule against the word stands until he and Soumaya decide.
 - Prices on other portals differ for some homes; Casa Bloom's figures on Solera are correct (Patricio, 10 Dec): leave them. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
 - Google Business Profile for Soumaya (being prepared 7 Dec); once it exists, add its link as `sameAs` in `src/lib/structured-data.ts` (Instagram is already there).
 - Decided 8 Dec: her Sotheby's profile does not link to Solera. Don't suggest it again. 10 Dec: no mention of Sotheby's anywhere, schema included.

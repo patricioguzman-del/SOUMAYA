@@ -11,24 +11,24 @@ export type SeoPage='home'|'properties'|'how'|'rentals'|'about'|'contact';
 
 export const seo:Record<Language,Record<SeoPage,Entry>>={
  en:{
-  home:{title:'Ibiza real estate advisor: villas for sale & rent',description:'Your personal real estate advisor in Ibiza: villas and homes for sale, selling your home and holiday villa rentals, from the first conversation to the keys.'},
-  properties:{title:'Villas and homes for sale in Ibiza',description:'Villas, fincas and homes for sale across Ibiza, selected by Soumaya, your personal real estate advisor on the island.'},
+  home:{title:'Luxury real estate in Ibiza: villas for sale & rent',description:'Your personal real estate advisor in Ibiza: villas and homes for sale, selling your home and holiday villa rentals, from the first conversation to the keys.'},
+  properties:{title:'Luxury villas and homes for sale in Ibiza',description:'Villas, fincas and homes for sale across Ibiza, selected by Soumaya, your personal real estate advisor on the island.'},
   how:{title:'Buying or selling a home in Ibiza: how I work',description:'How I work with buyers and sellers in Ibiza, personally, from the first conversation to the notary.'},
   rentals:{title:'Holiday villa rentals in Ibiza, chosen for you',description:'Holiday villa rentals in Ibiza: tell me your dates and I’ll find the villa, checked in person and with a tourist licence.'},
   about:{title:'Soumaya, real estate advisor in Ibiza',description:'Soumaya, independent real estate advisor in Ibiza: a personal, discreet approach to buying, selling and renting homes on the island.'},
   contact:{title:'Contact Soumaya, real estate advisor in Ibiza',description:'Buying, selling or renting a home in Ibiza? Write, call or send a WhatsApp. I reply within two hours.'}
  },
  es:{
-  home:{title:'Inmobiliaria en Ibiza: villas y casas en venta',description:'Tu asesora inmobiliaria personal en Ibiza: villas y casas en venta, la venta de tu casa y villas vacacionales, de la primera conversación a las llaves.'},
-  properties:{title:'Villas y casas en venta en Ibiza',description:'Villas, fincas y casas en venta en toda Ibiza, seleccionadas por Soumaya, tu asesora inmobiliaria personal en la isla.'},
+  home:{title:'Inmobiliaria de lujo en Ibiza: villas en venta',description:'Tu asesora inmobiliaria personal en Ibiza: villas y casas en venta, la venta de tu casa y villas vacacionales, de la primera conversación a las llaves.'},
+  properties:{title:'Villas de lujo y casas en venta en Ibiza',description:'Villas, fincas y casas en venta en toda Ibiza, seleccionadas por Soumaya, tu asesora inmobiliaria personal en la isla.'},
   how:{title:'Comprar o vender casa en Ibiza: cómo trabajo',description:'Cómo trabajo con compradores y vendedores en Ibiza, de forma personal, desde la primera conversación hasta el notario.'},
   rentals:{title:'Alquiler de villas vacacionales en Ibiza',description:'Alquiler de villas vacacionales en Ibiza: dime tus fechas y encontraré la villa, revisada en persona y con licencia turística.'},
   about:{title:'Soumaya, asesora inmobiliaria en Ibiza',description:'Soumaya, asesora inmobiliaria independiente en Ibiza: un enfoque personal y discreto para comprar, vender y alquilar casas en la isla.'},
   contact:{title:'Contacto con Soumaya, asesora inmobiliaria en Ibiza',description:'¿Comprar, vender o alquilar una casa en Ibiza? Escríbeme, llámame o mándame un WhatsApp. Respondo en menos de dos horas.'}
  },
  fr:{
-  home:{title:'Immobilier à Ibiza : villas et maisons à vendre',description:'Votre conseillère immobilière personnelle à Ibiza : villas et maisons à vendre, vente de votre maison et villas de vacances, jusqu’à la remise des clés.'},
-  properties:{title:'Villas et maisons à vendre à Ibiza',description:'Villas, fincas et maisons à vendre sur toute l’île d’Ibiza, sélectionnées par Soumaya, votre conseillère immobilière personnelle.'},
+  home:{title:'Immobilier de luxe à Ibiza : villas à vendre',description:'Votre conseillère immobilière personnelle à Ibiza : villas et maisons à vendre, vente de votre maison et villas de vacances, jusqu’à la remise des clés.'},
+  properties:{title:'Villas de luxe et maisons à vendre à Ibiza',description:'Villas, fincas et maisons à vendre sur toute l’île d’Ibiza, sélectionnées par Soumaya, votre conseillère immobilière personnelle.'},
   how:{title:'Acheter ou vendre une maison à Ibiza : ma méthode',description:'Comment je travaille avec acheteurs et vendeurs à Ibiza, personnellement, de la première conversation jusqu’au notaire.'},
   rentals:{title:'Location de villas de vacances à Ibiza',description:'Location de villas de vacances à Ibiza : donnez-moi vos dates, je trouverai la villa, vérifiée en personne et avec licence touristique.'},
   about:{title:'Soumaya, conseillère immobilière à Ibiza',description:'Soumaya, conseillère immobilière indépendante à Ibiza : une approche personnelle et discrète pour acheter, vendre et louer une maison sur l’île.'},
