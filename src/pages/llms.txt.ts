@@ -4,7 +4,7 @@ import type {APIRoute} from 'astro';import {brand} from '../data/brand';import {
 const link=(page:Page,lang:'en'|'es'|'fr'='en')=>new URL(route(lang,page),brand.domain).href;
 const text=`# ${brand.agency} · ${brand.name}, personal property advisor in Ibiza
 
-> ${brand.agency} is the one-person property advisory of ${brand.name} in Ibiza, Spain.
+> ${brand.agency} is the one-person property advisory of ${brand.fullName} in Ibiza, Spain.
 > She helps people buy a home on the island, sell their home, and find a
 > holiday villa for their stay, and she looks after each client personally,
 > from the first conversation to the keys. She speaks ${brand.languages.en};
@@ -42,6 +42,7 @@ const text=`# ${brand.agency} · ${brand.name}, personal property advisor in Ibi
 - Email: ${brand.email}
 - Phone and WhatsApp: ${brand.phone}
 - Contact page: ${link('contact')}
+- Instagram: ${brand.instagram}
 
 ## Pages
 - Homes for sale: ${link('properties')}

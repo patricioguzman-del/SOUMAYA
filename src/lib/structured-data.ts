@@ -7,16 +7,23 @@ import {brand} from '../data/brand';
 const site=brand.domain;
 const url=(path:string)=>new URL(path,site).href;
 const agentId=`${site}/#agent`;
+const websiteId=`${site}/#website`;
 
 export function agent(lang:Language){
  return {'@type':'RealEstateAgent','@id':agentId,name:brand.agency,alternateName:`${brand.agency} Ibiza`,
   logo:url('/logo/solera-ibiza-square-720.png'),
-  employee:{'@type':'Person',name:brand.fullName,jobTitle:brand.role[lang]},url:url(route(lang,'home')),
+  employee:{'@type':'Person',name:brand.fullName,givenName:'Soumaya',familyName:'Fedan Mani',jobTitle:brand.role[lang],url:url(route(lang,'about'))},url:url(route(lang,'home')),
+  sameAs:[brand.instagram], // her own profiles only: add the Google Business Profile once it exists. No Sotheby's (8 Dec 2026).
   image:url('/media/soumaya-portrait-960.webp'),
   email:brand.email,telephone:brand.phone,
   areaServed:{'@type':'Place',name:'Ibiza, Balearic Islands, Spain'},
   knowsLanguage:['fr','en','es','ar']}; // Arabic added 8 Dec: she speaks it, though the site isn't in it
 }
+
+// The site itself (10 Dec 2026), so search engines and assistants tie the name Solera to this address and to Soumaya,
+// apart from other businesses called Solera.
+export const website=(lang:Language)=>({'@type':'WebSite','@id':websiteId,url:url(route(lang,'home')),name:brand.agency,
+ alternateName:`${brand.agency} Ibiza`,inLanguage:lang,publisher:{'@id':agentId}});
 
 // "Near Santa Gertrudis · Ibiza" → "Santa Gertrudis".
 const locality=(location:string)=>location.split('·')[0].replace(/^(near|cerca de|près de)\s+/i,'').trim();

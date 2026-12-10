@@ -4,7 +4,8 @@
 export const brand={
  agency:'Solera', // the website and the business
  name:'Soumaya', // the advisor
- fullName:'Soumaya',
+ fullName:'Soumaya Fedan Mani', // her full name, approved for the site on 10 Dec 2026
+ instagram:'https://www.instagram.com/soleraibiza_real_estate/', // Solera's Instagram (10 Dec 2026)
  wordmark:['SOLERA','IBIZA'], // shown as SOLERA | IBIZA (27 Nov)
  tagline:{en:'BESPOKE PROPERTY ADVICE · IBIZA',es:'ASESORAMIENTO INMOBILIARIO A MEDIDA · IBIZA',fr:'CONSEIL IMMOBILIER SUR MESURE · IBIZA'},
  domain:'https://solera-ibiza.com',
