@@ -30,7 +30,7 @@ test('a name and one way to reply are required',()=>{
  assert.deepEqual(validateEnquiry(base),{});
 });
 test('every page has an address in all three languages, and back again',()=>{
- for(const page of ['home','properties','how','rentals','about','contact','legal','privacy','cookies'])for(const lang of languages){
+ for(const page of ['home','properties','how','rentals','about','contact','guide','faq','legal','privacy','cookies'])for(const lang of languages){
   const path=route(lang,page);const slug=path.slice(lang.length+2).replace(/\/$/,'');
   assert.equal(resolvePage(lang,slug),page,`${lang} ${page}`);
  }
@@ -84,4 +84,27 @@ test('Solera’s own home texts fit their homes, French complete and typeset, wr
    assert.doesNotMatch(text,/\S[:;?!»]/u,`${reference} fr: space needed before : ; ? ! » in «${text}»`);
   }
  }
+});
+test('the buying guide and the questions page: same shape in every language, her rules kept, French typeset',async()=>{
+ const {guide}=await import('../src/data/guide.ts');const {faq}=await import('../src/data/faq.ts');
+ const shape=copy=>copy.sections.map(section=>`${section.id}:${section.items.length}`).join(',');
+ for(const lang of languages){
+  assert.equal(shape(guide[lang]),shape(guide.en),`guide ${lang}`);assert.equal(shape(faq[lang]),shape(faq.en),`faq ${lang}`);
+  assert.equal(guide[lang].costs.buyer.length,guide.en.costs.buyer.length);assert.equal(guide[lang].costs.seller.length,guide.en.costs.seller.length);
+  assert.equal(guide[lang].words.terms.length,guide.en.words.terms.length);
+  for(const [name,copy] of [['guide',guide[lang]],['faq',faq[lang]]]){
+   const text=JSON.stringify(copy);
+   assert.doesNotMatch(text,/auba|luxur|lujo|exclusi|finest|sotheby|\bour\b|nuestr|\bnotre\b|\bnos\b/i,`${name} ${lang}`);
+   // The agent's commission, as market information, only in the seller's costs of the guide (Patricio, 11 Dec 2026).
+   const rest=name==='guide'?JSON.stringify({...copy,costs:{...copy.costs,seller:copy.costs.seller.slice(1)}}):text;
+   assert.doesNotMatch(rest,/commission|comisi[oó]n/i,`${name} ${lang}: commission outside the seller's costs`);
+   if(lang==='fr'){
+    assert.doesNotMatch(text,/'/,`${name} fr: straight apostrophe`);
+    assert.doesNotMatch(text,/[^  "][:;?!»]/,`${name} fr: missing non-breaking space`);
+    assert.doesNotMatch(text,/«[^  ]/,`${name} fr: missing non-breaking space after «`);
+   }
+  }
+ }
+ assert.match(guide.en.costs.seller[0].value,/3% to 5%/);
+ assert.ok(faq.en.sections.flatMap(section=>section.items).some(([question])=>/ID/.test(question)),'the FAQ explains why she asks for ID');
 });

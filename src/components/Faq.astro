@@ -1,0 +1,14 @@
+---
+// Questions about working with Soumaya (11 Dec 2026): a plain opening, then three groups of questions. Words in
+// src/data/faq.ts. Linked from the footer and How I work, not the menu.
+import Answers from './Answers.astro';import Enquiry from './Enquiry.astro';import ArrowLink from './ArrowLink.astro';
+import {faq} from '../data/faq';import {guide} from '../data/guide';import {route,type Language} from '../lib/routes';
+interface Props{lang:Language;}
+const {lang}=Astro.props;const f=faq[lang];
+---
+<div class="content-page guide-page faq-page">
+ <header class="page-intro guide-intro wrap"><p class="eyebrow">{f.eyebrow}</p><h1>{f.heading}</h1><p class="lead">{f.lead}</p></header>
+ {f.sections.map(section=><Answers section={section}/>)}
+ <p class="guide-onward wrap"><ArrowLink class="small-link" href={route(lang,'guide')}>{guide[lang].howLink}</ArrowLink></p>
+</div>
+<Enquiry lang={lang} heading={f.letterHeading} alone/>

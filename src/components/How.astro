@@ -3,7 +3,7 @@
 // Two parts, Buying with me (#buying) and Selling with me (#selling), then one letter. The homepage doors and
 // the old /buy/ and /sell/ addresses land on the right part; the letter follows (buy or sell). No fees on the site.
 import Photo from './Photo.astro';import Enquiry from './Enquiry.astro';import ArrowLink from './ArrowLink.astro';
-import {ui} from '../data/ui';import {type Language} from '../lib/routes';import {homepage} from '../data/homepage';
+import {ui} from '../data/ui';import {route,type Language} from '../lib/routes';import {homepage} from '../data/homepage';import {guide} from '../data/guide';import {faq} from '../data/faq';
 interface Props{lang:Language;}
 const {lang}=Astro.props;const t=ui[lang];
 // Steps are numbered I, II, III… (8 Dec 2026, with the new buying steps).
@@ -25,7 +25,7 @@ const roman=(n:number)=>['I','II','III','IV','V','VI','VII','VIII','IX','X'][n]?
   <h3 id="buy-why" class="how-subhead">{t.buyWhyHeading}</h3>
   <div class="why-grid four">{t.buyWhy.map(([title,text])=><div><h4>{title}</h4><p>{text}</p></div>)}</div>
  </section>
- <section class="private-band" aria-labelledby="advice-heading"><div class="wrap private-band-inner"><h3 id="advice-heading" class="how-subhead">{t.adviceHeading}</h3><div><p>{t.aboutAdvice}</p><ArrowLink class="small-link" href="#contact" data-intent="buy">{t.doors[0][2]}</ArrowLink></div></div></section>
+ <section class="private-band" aria-labelledby="advice-heading"><div class="wrap private-band-inner"><h3 id="advice-heading" class="how-subhead">{t.adviceHeading}</h3><div><p>{t.aboutAdvice}</p><div class="how-more"><ArrowLink class="small-link" href="#contact" data-intent="buy">{t.doors[0][2]}</ArrowLink><ArrowLink class="small-link" href={route(lang,'guide')}>{guide[lang].howLink}</ArrowLink></div></div></div></section>
 </div>
 
 <div id="selling" class="how-part">
@@ -40,6 +40,8 @@ const roman=(n:number)=>['I','II','III','IV','V','VI','VII','VIII','IX','X'][n]?
  </section>
  <section class="private-band sell-discreet" aria-labelledby="discreet-heading"><div class="wrap private-band-inner"><h3 id="discreet-heading" class="how-subhead">{t.sellDiscreetHeading}</h3><div><p>{t.sellDiscreetCopy}</p><ArrowLink class="small-link" href="#contact" data-intent="sell" data-discreet={t.discreetLine}>{t.sellStart}</ArrowLink></div></div></section>
 </div>
+
+<p class="how-questions wrap"><ArrowLink class="small-link" href={route(lang,'faq')}>{faq[lang].howLink}</ArrowLink></p>
 
 <Enquiry lang={lang} intent="buy" heading={t.howFormHeading} alone/>
 

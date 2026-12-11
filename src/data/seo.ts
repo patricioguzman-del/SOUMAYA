@@ -7,7 +7,7 @@ import {priceOf,number} from '../lib/format';
 import type {Listing} from '../lib/listings';
 
 type Entry={title:string;description:string};
-export type SeoPage='home'|'properties'|'how'|'rentals'|'about'|'contact';
+export type SeoPage='home'|'properties'|'how'|'rentals'|'about'|'contact'|'guide'|'faq';
 
 export const seo:Record<Language,Record<SeoPage,Entry>>={
  en:{
@@ -16,7 +16,9 @@ export const seo:Record<Language,Record<SeoPage,Entry>>={
   how:{title:'Buying or selling a home in Ibiza: how I work',description:'How I work with buyers and sellers in Ibiza, personally, from the first conversation to the notary.'},
   rentals:{title:'Holiday villa rentals in Ibiza, chosen for you',description:'Holiday villa rentals in Ibiza: tell me your dates and I’ll find the villa, checked in person and with a tourist licence.'},
   about:{title:'Soumaya, real estate advisor in Ibiza',description:'Soumaya, independent real estate advisor in Ibiza: a personal, discreet approach to buying, selling and renting homes on the island.'},
-  contact:{title:'Contact Soumaya, real estate advisor in Ibiza',description:'Buying, selling or renting a home in Ibiza? Write, call or send a WhatsApp. I reply within two hours.'}
+  contact:{title:'Contact Soumaya, real estate advisor in Ibiza',description:'Buying, selling or renting a home in Ibiza? Write, call or send a WhatsApp. I reply within two hours.'},
+  guide:{title:'Buying a home in Ibiza: a short guide',description:'How buying a home in Ibiza works: your lawyer, the deposit, the notary, and the taxes and costs each side pays, with current Balearic rates.'},
+  faq:{title:'Questions about working with Soumaya in Ibiza',description:'How Soumaya works with buyers, sellers and holiday renters in Ibiza: a reply within two hours, a few clients at a time, every viewing in person.'}
  },
  es:{
   home:{title:'Inmobiliaria de lujo en Ibiza: villas en venta',description:'Tu asesora inmobiliaria personal en Ibiza: villas y casas en venta, la venta de tu casa y villas vacacionales, de la primera conversación a las llaves.'},
@@ -24,7 +26,9 @@ export const seo:Record<Language,Record<SeoPage,Entry>>={
   how:{title:'Comprar o vender casa en Ibiza: cómo trabajo',description:'Cómo trabajo con compradores y vendedores en Ibiza, de forma personal, desde la primera conversación hasta el notario.'},
   rentals:{title:'Alquiler de villas vacacionales en Ibiza',description:'Alquiler de villas vacacionales en Ibiza: dime tus fechas y encontraré la villa, revisada en persona y con licencia turística.'},
   about:{title:'Soumaya, asesora inmobiliaria en Ibiza',description:'Soumaya, asesora inmobiliaria independiente en Ibiza: un enfoque personal y discreto para comprar, vender y alquilar casas en la isla.'},
-  contact:{title:'Contacto con Soumaya, asesora inmobiliaria en Ibiza',description:'¿Comprar, vender o alquilar una casa en Ibiza? Escríbeme, llámame o mándame un WhatsApp. Respondo en menos de dos horas.'}
+  contact:{title:'Contacto con Soumaya, asesora inmobiliaria en Ibiza',description:'¿Comprar, vender o alquilar una casa en Ibiza? Escríbeme, llámame o mándame un WhatsApp. Respondo en menos de dos horas.'},
+  guide:{title:'Comprar casa en Ibiza: guía breve',description:'Cómo se compra una casa en Ibiza: tu abogado, las arras, la notaría y los impuestos y gastos de cada parte, con los tipos vigentes en Baleares.'},
+  faq:{title:'Preguntas sobre cómo trabaja Soumaya en Ibiza',description:'Cómo trabaja Soumaya con compradores, vendedores y quien alquila una villa en Ibiza: respuesta en menos de dos horas y pocos clientes a la vez.'}
  },
  fr:{
   home:{title:'Immobilier de luxe à Ibiza : villas à vendre',description:'Votre conseillère immobilière personnelle à Ibiza : villas et maisons à vendre, vente de votre maison et villas de vacances, jusqu’à la remise des clés.'},
@@ -32,7 +36,9 @@ export const seo:Record<Language,Record<SeoPage,Entry>>={
   how:{title:'Acheter ou vendre une maison à Ibiza : ma méthode',description:'Comment je travaille avec acheteurs et vendeurs à Ibiza, personnellement, de la première conversation jusqu’au notaire.'},
   rentals:{title:'Location de villas de vacances à Ibiza',description:'Location de villas de vacances à Ibiza : donnez-moi vos dates, je trouverai la villa, vérifiée en personne et avec licence touristique.'},
   about:{title:'Soumaya, conseillère immobilière à Ibiza',description:'Soumaya, conseillère immobilière indépendante à Ibiza : une approche personnelle et discrète pour acheter, vendre et louer une maison sur l’île.'},
-  contact:{title:'Contacter Soumaya, conseillère immobilière à Ibiza',description:'Acheter, vendre ou louer une maison à Ibiza ? Écrivez-moi, appelez-moi ou envoyez-moi un WhatsApp. Je réponds en moins de deux heures.'}
+  contact:{title:'Contacter Soumaya, conseillère immobilière à Ibiza',description:'Acheter, vendre ou louer une maison à Ibiza ? Écrivez-moi, appelez-moi ou envoyez-moi un WhatsApp. Je réponds en moins de deux heures.'},
+  guide:{title:'Acheter une maison à Ibiza : petit guide',description:'Comment se passe un achat à Ibiza : votre avocat, les arrhes, le notaire, et les frais et impôts de chacun, avec les taux en vigueur aux Baléares.'},
+  faq:{title:'Vos questions sur la façon de travailler de Soumaya',description:'Comment Soumaya accompagne acheteurs, vendeurs et vacanciers à Ibiza : une réponse en moins de deux heures, peu de clients à la fois, chaque visite en personne.'}
  }
 };
 

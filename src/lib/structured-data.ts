@@ -2,7 +2,7 @@
 // each public home as a listing with its price, and the page's place in the site as breadcrumbs.
 import {route,type Language,type Page,type AreaId} from './routes';
 import type {Listing} from './listings';
-import {brand} from '../data/brand';
+import {brand} from '../data/brand';import {answerText,type QA} from '../data/guide';
 
 const site=brand.domain;
 const url=(path:string)=>new URL(path,site).href;
@@ -53,6 +53,10 @@ export function breadcrumbs(lang:Language,page:Page,title:string,labels:{home:st
  return [home,{name:title,path:route(lang,page,reference)}];
 }
 export const breadcrumbData=(crumbs:Crumb[])=>({'@type':'BreadcrumbList',itemListElement:crumbs.map((crumb,i)=>({'@type':'ListItem',position:i+1,name:crumb.name,item:url(crumb.path)}))});
+
+// The guide and the FAQ (11 Dec 2026): their questions as an FAQPage, which AI assistants and search engines read.
+export const faqData=(lang:Language,page:'guide'|'faq',items:QA[])=>({'@type':'FAQPage','@id':`${url(route(lang,page))}#questions`,inLanguage:lang,
+ mainEntity:items.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answerText(answer)}}))});
 
 // One <script type="application/ld+json"> per page. "<" is escaped so no text can close the script early.
 export const jsonLd=(items:object[])=>JSON.stringify({'@context':'https://schema.org','@graph':items}).replace(/</g,'\\u003c');

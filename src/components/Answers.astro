@@ -1,0 +1,12 @@
+---
+// One section of questions, in the open answers style of the site: heading (and introduction) on 1–4, the
+// questions on 6–11 between hairlines. Used by the buying guide and the FAQ (11 Dec 2026). An answer is a
+// paragraph, or a list with an optional sentence before and after it.
+import type {Section} from '../data/guide';
+interface Props{section:Section;}
+const {section}=Astro.props;
+---
+<section id={section.id} class="living-answers guide-section wrap" aria-labelledby={`${section.id}-title`}>
+ <div><h2 id={`${section.id}-title`}>{section.heading}</h2>{section.intro&&<p>{section.intro}</p>}</div>
+ <dl>{section.items.map(([question,answer])=><div><dt>{question}</dt><dd>{typeof answer==='string'?<p>{answer}</p>:<Fragment>{answer.lead&&<p>{answer.lead}</p>}<ul class="guide-bullets">{answer.list.map(item=><li>{item}</li>)}</ul>{answer.after&&<p>{answer.after}</p>}</Fragment>}</dd></div>)}</dl>
+</section>

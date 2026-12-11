@@ -1,10 +1,10 @@
 ---
-// The footer: the wordmark and line, the pages, the ways to get in touch, then the year, the legal pages and the languages.
-import {route,languages,type Language,type Page} from '../lib/routes';import {ui} from '../data/ui';import ArrowLink from './ArrowLink.astro';import {whatsappLink} from '../lib/enquiry';import {legal} from '../data/legal';import {brand} from '../data/brand';
+// The footer: the wordmark and line, the pages (with the buying guide and the FAQ, 11 Dec 2026), the ways to get in touch, then the year, the legal pages and the languages.
+import {route,languages,type Language,type Page} from '../lib/routes';import {ui} from '../data/ui';import ArrowLink from './ArrowLink.astro';import {whatsappLink} from '../lib/enquiry';import {legal} from '../data/legal';import {brand} from '../data/brand';import {guide} from '../data/guide';import {faq} from '../data/faq';
 interface Props{lang:Language;page:Page;reference?:string;}
 const {lang,page,reference}=Astro.props;const t=ui[lang];
-const nav=['properties','rentals','how','about','contact'] as const;
-const labels={how:t.navHow,rentals:t.navRent,properties:t.properties,living:t.navLiving,about:t.about,contact:t.startSearch};
+const nav=['properties','rentals','how','about','guide','faq','contact'] as const;
+const labels={how:t.navHow,rentals:t.navRent,properties:t.properties,living:t.navLiving,about:t.about,guide:guide[lang].nav,faq:faq[lang].nav,contact:t.startSearch};
 const year=new Date().getFullYear();
 ---
 <footer class="footer">

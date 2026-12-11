@@ -30,12 +30,12 @@ Patricio Guzman runs this project. He is not a developer or designer: explain re
 ## Rules that must not be broken
 
 - **Her bio** (`aboutBio` in every language) is her own words: never rewrite it.
-- **No fees or commission** anywhere on the site.
+- **No fees or commission** anywhere on the site. One exception (Patricio, 11 Dec 2026): the buying guide may state the usual agent's commission in Ibiza (3 to 5% plus VAT, paid by the seller) as general market information. Never Solera's own fee.
 - **Never mention AUBA** on the site, even though the listings come from it.
 - **Her portrait** appears only in "Meet Soumaya" and on About, never in the homepage hero.
 - **Clients are international:** never single out nationalities. No presentations in Arabic (she speaks it; the site isn't in it).
 - **Nothing in bold.** All text is regular weight; only the logo keeps its own weight.
-- Don't invent claims about what she does. Confirmed: she checks every rental villa in person, drives clients to viewings, helps renters if something breaks, keeps sellers informed, introduces builders/gardeners/plumbers after a sale, studied law, and many buyers first came for a holiday. Confirmed 8 Dec: she replies within two hours; she works with only a few clients at a time; she goes over every detail of a search with the client before starting (not a formal written brief); she knows many owners, some ready to sell and some only considering it; many rental clients fall in love with the island and then buy. Not "chasseuse immobilière" as a page label (too close to another firm's wording); her own line is "I search. You choose."
+- Don't invent claims about what she does. Confirmed: she checks every rental villa in person, drives clients to viewings, helps renters if something breaks, keeps sellers informed, introduces builders/gardeners/plumbers after a sale, studied law, and many buyers first came for a holiday. Confirmed 8 Dec: she replies within two hours; she works with only a few clients at a time; she goes over every detail of a search with the client before starting (not a formal written brief); she knows many owners, some ready to sell and some only considering it; many rental clients fall in love with the island and then buy. Confirmed 11 Dec: Spanish anti-money-laundering law obliges her to know her clients (KYC), and that starts by asking for their ID. Not "chasseuse immobilière" as a page label (too close to another firm's wording); her own line is "I search. You choose."
 - She has no rental inventory: holiday villas are sourced for each client.
 
 ## Voice
@@ -59,7 +59,7 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 ## Still pending
 
 - Legal details filled in on 10 Dec (`src/data/legal.ts`): Soumaya Fedan Mani, self-employed, trading as Solera, NIE and address, as Spanish law (LSSI art. 10) requires; the legal notice and privacy pages are back in search. A lawyer's review is still recommended.
-- Guides and FAQ pages (decided 10 Dec, to do): useful for Google and AI assistants.
+- Guide and FAQ pages (decided 10 Dec; shape chosen 11 Dec): a short buying guide adapted from AUBA's (about a third of its length, in her voice, no worked examples or checklists) and its own FAQ page about working with her, both linked from the footer and How I work, not the menu. Soumaya approves them on a preview link before they go live. Tax rates in the guide: recheck each January.
 - German version: wanted later, not now (10 Dec).
 - Prices on other portals differ for some homes; Casa Bloom's figures on Solera are correct (Patricio, 10 Dec): leave them. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
 - Google Business Profile for Soumaya (being prepared 7 Dec); once it exists, add its link as `sameAs` in `src/lib/structured-data.ts` (Instagram is already there).

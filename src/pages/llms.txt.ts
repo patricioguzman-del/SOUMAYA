@@ -48,6 +48,8 @@ const text=`# ${brand.agency} · ${brand.name}, personal property advisor in Ibi
 - Homes for sale: ${link('properties')}
 - Holiday rentals: ${link('rentals')}
 - How I work (buying and selling): ${link('how')}
+- A short guide to buying a home in Ibiza (steps, costs and taxes): ${link('guide')}
+- Questions about working with ${brand.name}: ${link('faq')}
 - About ${brand.name}: ${link('about')}
 - In Spanish: ${link('home','es')}
 - In French: ${link('home','fr')}
