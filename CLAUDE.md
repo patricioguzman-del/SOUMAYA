@@ -59,7 +59,7 @@ Warm, calm, personal, never salesy. She takes the client by the hand. Avoid agen
 ## Still pending
 
 - Legal details filled in on 10 Dec (`src/data/legal.ts`): Soumaya Fedan Mani, self-employed, trading as Solera, NIE and address, as Spanish law (LSSI art. 10) requires; the legal notice and privacy pages are back in search. A lawyer's review is still recommended.
-- Guide and FAQ pages (decided 10 Dec; shape chosen 11 Dec): a short buying guide adapted from AUBA's (about a third of its length, in her voice, no worked examples or checklists) and its own FAQ page about working with her, both linked from the footer and How I work, not the menu. Soumaya approves them on a preview link before they go live. Tax rates in the guide: recheck each January.
+- Guide and FAQ pages (decided 10 Dec; shape chosen 11 Dec): a short buying guide adapted from AUBA's (about a third of its length, in her voice, no worked examples or checklists) and its own FAQ page about working with her, both linked from the footer and How I work, not the menu. Approved by Soumaya and live since 11 Dec 2026 (`src/data/guide.ts`, `src/data/faq.ts`; tested in `tests/soumaya.test.mjs`). Tax rates in the guide ("Rates as of December 2026"): recheck each January.
 - German version: wanted later, not now (10 Dec).
 - Prices on other portals differ for some homes; Casa Bloom's figures on Solera are correct (Patricio, 10 Dec): leave them. ("Why I chose it" lines for selected homes: dropped on 7 Dec.)
 - Google Business Profile for Soumaya (being prepared 7 Dec); once it exists, add its link as `sameAs` in `src/lib/structured-data.ts` (Instagram is already there).
