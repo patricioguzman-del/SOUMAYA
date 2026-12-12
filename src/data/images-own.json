@@ -44,10 +44,10 @@
   "height": 1600,
   "tone": "#cab3ab"
  },
- "soumaya-interior": {
-  "width": 202,
-  "height": 208,
-  "tone": "#90785f"
+ "finca-door": {
+  "width": 1280,
+  "height": 1280,
+  "tone": "#8d8a88"
  },
  "soumaya-coast": {
   "width": 370,
