@@ -44,6 +44,11 @@
   "height": 1600,
   "tone": "#cab3ab"
  },
+ "finca-table": {
+  "width": 1235,
+  "height": 1235,
+  "tone": "#939066"
+ },
  "finca-door": {
   "width": 1280,
   "height": 1280,
